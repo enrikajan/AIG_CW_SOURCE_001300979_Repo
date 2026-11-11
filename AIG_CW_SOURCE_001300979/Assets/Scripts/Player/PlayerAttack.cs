@@ -11,12 +11,6 @@ public class PlayerAttack : MonoBehaviour
     public AttackData attack;
     public LayerMask hitMask = ~0;
 
-    [Header("Debug colours")]
-    public Color idleColor = Color.white;
-    public Color windupColor = Color.yellow;
-    public Color activeColor = Color.red;
-    public Color recoveryColor = Color.blue;
-
     public bool bIsAttacking { get; private set; }
     public event Action AttackStarted;
 
@@ -47,12 +41,13 @@ public class PlayerAttack : MonoBehaviour
     IEnumerator PerformAttack()
     {
         bIsAttacking = true;
+        FaceCamera();
         AttackStarted?.Invoke();
 
-        SetColour(windupColor);
+        LogPhase("WINDUP");
         yield return new WaitForSeconds(attack.windup);
 
-        SetColour(activeColor);
+        LogPhase("ACTIVE");
         bool landed = false;
         float t = 0f;
         while (t < attack.active)
@@ -62,10 +57,10 @@ public class PlayerAttack : MonoBehaviour
             yield return null;
         }
 
-        SetColour(recoveryColor);
+        LogPhase("RECOVERY");
         yield return new WaitForSeconds(attack.recovery);
 
-        SetColour(idleColor);
+        LogPhase("IDLE");
         bIsAttacking = false;
     }
 
@@ -83,6 +78,15 @@ public class PlayerAttack : MonoBehaviour
         return false;
     }
 
+    void FaceCamera()
+    {
+        if (controller.cameraTransform == null) return;
+        Vector3 f = controller.cameraTransform.forward;
+        f.y = 0f;
+        if (f.sqrMagnitude > 0.001f)
+            transform.rotation = Quaternion.LookRotation(f.normalized, Vector3.up);
+    }
+
     void SetColour(Color c)
     {
         if (rend != null) rend.material.color = c;
@@ -93,5 +97,10 @@ public class PlayerAttack : MonoBehaviour
         if (attack == null) return;
         Gizmos.color = Color.cyan;
         Gizmos.DrawWireSphere(transform.position + transform.forward * attack.hitForwardOffset, attack.hitRadius);
+    }
+
+    void LogPhase(string phase)
+    {
+        Debug.Log($"[{Time.time:0.00}] Player | {attack.attackName} | {phase}");
     }
 }

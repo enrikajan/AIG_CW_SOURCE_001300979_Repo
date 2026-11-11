@@ -16,7 +16,10 @@ MonoBehaviour:
   windup: 0.6
   active: 0.2
   recovery: 0.8
+  minRange: 0
   triggerRange: 2.5
   damage: 15
   hitRadius: 1.5
   hitForwardOffset: 1.5
+  lungeDistance: 0
+  Colour: {r: 0, g: 0, b: 1, a: 1}

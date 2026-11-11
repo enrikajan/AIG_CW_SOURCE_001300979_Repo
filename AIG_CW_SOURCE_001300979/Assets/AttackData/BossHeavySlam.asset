@@ -1,0 +1,25 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5354e8223f5a5a34982cd28ee51cc8de, type: 3}
+  m_Name: BossHeavySlam
+  m_EditorClassIdentifier: Assembly-CSharp::AttackData
+  attackName: HeavySlam
+  windup: 1
+  active: 0.2
+  recovery: 1.4
+  minRange: 0
+  triggerRange: 3
+  damage: 30
+  hitRadius: 2.5
+  hitForwardOffset: 1
+  lungeDistance: 0
+  Colour: {r: 1, g: 0, b: 0, a: 1}

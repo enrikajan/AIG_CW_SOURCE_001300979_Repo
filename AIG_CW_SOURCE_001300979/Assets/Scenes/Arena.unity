@@ -570,6 +570,52 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &1453116697
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1453116699}
+  - component: {fileID: 1453116698}
+  m_Layer: 0
+  m_Name: Managers
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &1453116698
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1453116697}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: abef351b53014f74689f3a82b7c57f4e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::GameFlow
+  playerHealth: {fileID: 1926535647}
+  bossHealth: {fileID: 1964602098}
+--- !u!4 &1453116699
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1453116697}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0.37279, y: 0.85, z: -10.06347}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1926535638 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 1939320366642746179, guid: 7c18d1bd9abbd9640b9a334a9e44b002, type: 3}
@@ -597,10 +643,28 @@ MonoBehaviour:
   hitMask:
     serializedVersion: 2
     m_Bits: 4294967295
-  idleColor: {r: 1, g: 1, b: 1, a: 1}
-  windupColor: {r: 1, g: 0.92156863, b: 0.015686275, a: 1}
-  activeColor: {r: 1, g: 0, b: 0, a: 1}
-  recoveryColor: {r: 0.5, g: 0.5, b: 0.5, a: 1}
+--- !u!114 &1926535647 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 8308132221206946345, guid: 7c18d1bd9abbd9640b9a334a9e44b002, type: 3}
+  m_PrefabInstance: {fileID: 5783275460576544997}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1926535638}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7a783b7301a1a554fb29173918d867c8, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Health
+--- !u!114 &1964602098 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 7692250187141151891, guid: abfe375abf168604784348c1d8b30049, type: 3}
+  m_PrefabInstance: {fileID: 1832438614011006286}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7a783b7301a1a554fb29173918d867c8, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Health
 --- !u!1001 &1832438614011006286
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -661,6 +725,22 @@ PrefabInstance:
       propertyPath: player
       value: 
       objectReference: {fileID: 1926535643}
+    - target: {fileID: 8699470436680107718, guid: abfe375abf168604784348c1d8b30049, type: 3}
+      propertyPath: attacks.Array.size
+      value: 3
+      objectReference: {fileID: 0}
+    - target: {fileID: 8699470436680107718, guid: abfe375abf168604784348c1d8b30049, type: 3}
+      propertyPath: 'attacks.Array.data[0]'
+      value: 
+      objectReference: {fileID: 11400000, guid: be5898719e77f424eb9ddadc2caf8686, type: 2}
+    - target: {fileID: 8699470436680107718, guid: abfe375abf168604784348c1d8b30049, type: 3}
+      propertyPath: 'attacks.Array.data[1]'
+      value: 
+      objectReference: {fileID: 11400000, guid: c26ce20e2359523489224e6230221380, type: 2}
+    - target: {fileID: 8699470436680107718, guid: abfe375abf168604784348c1d8b30049, type: 3}
+      propertyPath: 'attacks.Array.data[2]'
+      value: 
+      objectReference: {fileID: 11400000, guid: f52c4148f3abdac4480f641fee8d0641, type: 2}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -740,3 +820,4 @@ SceneRoots:
   - {fileID: 1237372166}
   - {fileID: 5783275460576544997}
   - {fileID: 1832438614011006286}
+  - {fileID: 1453116699}

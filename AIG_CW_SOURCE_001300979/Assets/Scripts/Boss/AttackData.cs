@@ -3,7 +3,7 @@ using UnityEngine;
 [CreateAssetMenu(menuName = "Boss/Attack Data", fileName = "NewAttack")]
 public class AttackData : ScriptableObject
 {
-    public string attackName = "Swing";
+    public string attackName = "attack name";
 
     [Header("Timings")]
     public float windup = 0.6f; //time for player to react
@@ -11,10 +11,17 @@ public class AttackData : ScriptableObject
     public float recovery = 0.8f; //boss open to attacking
 
     [Header("Range")]
+    public float minRange = 0f;
     public float triggerRange = 2.5f;
 
     [Header("Hitbox")]
     public float damage = 15f;
     public float hitRadius = 1.5f;
     public float hitForwardOffset = 1.5f;
+
+    [Header("Movement")]
+    public float lungeDistance = 0f;
+
+    [Header("Debug Colours")]
+    public Color Colour = Color.grey;
 }
