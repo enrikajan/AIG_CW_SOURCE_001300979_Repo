@@ -15,6 +15,12 @@ public class BossBrain : MonoBehaviour
     [Header("Behaviour")]
     public float attackCooldown = 0.3f;
 
+    [Header("Utility Scoring")]
+    public float temperature = 0.3f;
+    public float varietyWindow = 6f;
+    [Range(0f, 1f)] public float minVariety = 0.2f;
+    public bool bShowDebug = true;
+
     [Header("Hit detection")]
     public LayerMask hitMask = ~0;
 
@@ -27,7 +33,6 @@ public class BossBrain : MonoBehaviour
     Node root;
     Renderer rend;
     Health ownHealth;
-    readonly List<AttackData> candidates = new List<AttackData>();
 
     void Awake()
     {
@@ -75,26 +80,73 @@ public class BossBrain : MonoBehaviour
     {
         float dist = ToPlayerFlat().magnitude;
 
-        candidates.Clear();
+        bb.scores.Clear();
         foreach(AttackData a in attacks)
         {
-            if (a != null && dist >= a.minRange && dist <= a.triggerRange)
-            {
-                candidates.Add(a);
-            }
+            if (a == null || dist < a.minRange || dist > a.triggerRange) continue;
+
+            bb.scores.Add(new AttackScore { attack = a, score = ScoreAttack(a, dist) });
+
         }
 
-        if (candidates.Count == 0) return NodeState.Failure;
+        if (bb.scores.Count == 0) return NodeState.Failure;
 
-        //avoids same attack twice in a row if possible
-        if (candidates.Count > 1) candidates.Remove(bb.lastAttack);
+        //scores turn into probabilities to pick one
+        AssignProbabilities(bb.scores);
+        AttackScore picked = PickWeighted(bb.scores);
+        picked.bChosen = true;
 
-        AttackData chosen = candidates[Random.Range(0, candidates.Count)];
+        AttackData chosen = picked.attack;
         bb.currentAttack = chosen;
         bb.lastAttack = chosen;
-        bb.hitLanded = false;
+        bb.lastUsed[chosen] = Time.time;
+        bb.bHitLanded = false;
         EnterPhase(AttackPhase.Windup);
         return NodeState.Success;
+    }
+
+    float ScoreAttack (AttackData a , float dist)
+    {
+        //how close is the player
+        float span = Mathf.Max(0.01f, a.triggerRange - a.minRange);
+        float fit = 1f - Mathf.Clamp01(Mathf.Abs(dist - a.preferredRange) / span);
+        fit = Mathf.Max(0.1f, fit);
+
+        //recently used attacks not as attractive = less likely to be chosen
+        float variety = 1f;
+        if (bb.lastUsed.TryGetValue(a, out float usedAt))
+        {
+            variety = Mathf.Lerp(minVariety, 1f, Mathf.Clamp01((Time.time - usedAt) / varietyWindow));
+        }
+        return a.baseWeight * fit * variety * bb.GetBonus(a);
+
+    }
+
+    void AssignProbabilities(List<AttackScore> list)
+    {
+        float max = float.MinValue;
+        foreach (AttackScore s in list) max = Mathf.Max(max, s.score);
+
+        float t = Mathf.Max(0.01f, temperature);
+        float sum = 0f;
+        foreach (AttackScore s in list)
+        {
+            s.probability = Mathf.Exp((s.score - max) / t);   // minus max keeps numbers stable
+            sum += s.probability;
+        }
+        foreach (AttackScore s in list) s.probability /= sum;
+    }
+
+    AttackScore PickWeighted(List<AttackScore> list)
+    {
+        float roll = Random.value;
+        float cumulative = 0f;
+        foreach (AttackScore s in list)
+        {
+            cumulative += s.probability;
+            if (roll <= cumulative) return s;
+        }
+        return list[list.Count - 1];   // guards against rounding error
     }
 
     NodeState RunAttack()
@@ -115,7 +167,7 @@ public class BossBrain : MonoBehaviour
                     transform.position += transform.forward * lungeSpeed * Time.deltaTime;
                 }
 
-                if (!bb.hitLanded) bb.hitLanded = TryHit(a);
+                if (!bb.bHitLanded) bb.bHitLanded = TryHit(a);
 
                 if (bb.phaseTimer >= a.active) EnterPhase(AttackPhase.Recovery);
                 break;
@@ -200,4 +252,19 @@ public class BossBrain : MonoBehaviour
         Debug.Log($"[{Time.time:0.00}] Boss | {attackName} | {phase}");
     }
 
+    void OnGUI()
+    {
+        if (!bShowDebug || bb == null || bb.scores.Count == 0) return;
+
+        float x = Screen.width - 340f;
+        float y = 10f;
+        GUI.Label(new Rect(x, y, 330f, 20f), "Boss attack scores (last decision)");
+        foreach (AttackScore s in bb.scores)
+        {
+            y += 20f;
+            string marker = s.bChosen ? ">" : " ";
+            GUI.Label(new Rect(x, y, 330f, 20f),
+                $"{marker} {s.attack.attackName}: score {s.score:0.00}  p {s.probability:P0}");
+        }
+    }
 }

@@ -18,6 +18,8 @@ MonoBehaviour:
   recovery: 1.4
   minRange: 0
   triggerRange: 3
+  baseWeight: 0.8
+  preferredRange: 2
   damage: 30
   hitRadius: 2.5
   hitForwardOffset: 1

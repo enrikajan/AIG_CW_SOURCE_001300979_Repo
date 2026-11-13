@@ -14,6 +14,10 @@ public class AttackData : ScriptableObject
     public float minRange = 0f;
     public float triggerRange = 2.5f;
 
+    [Header("Utility Scoring")]
+    public float baseWeight = 1f;
+    public float preferredRange = 1.5f;
+
     [Header("Hitbox")]
     public float damage = 15f;
     public float hitRadius = 1.5f;

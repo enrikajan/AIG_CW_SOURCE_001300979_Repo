@@ -1,10 +1,20 @@
 using UnityEngine;
+using System.Collections.Generic;
 
 public enum AttackPhase
 {
     Windup,
     Active,
     Recovery
+}
+
+public class AttackScore
+{ 
+    public AttackData attack;
+    public float score; //utility score
+    public float probability; //softmax
+    public bool bChosen;
+    
 }
 
 public class BossBlackboard
@@ -16,5 +26,16 @@ public class BossBlackboard
 
     public AttackPhase phase;
     public float phaseTimer;
-    public bool hitLanded;
+    public bool bHitLanded;
+
+    public readonly List<AttackScore> scores = new List<AttackScore>(); //last decision
+    public readonly Dictionary<AttackData, float> lastUsed = new Dictionary<AttackData, float>();
+
+    public readonly Dictionary<AttackData, float> playerModelBonus = new Dictionary<AttackData, float>();
+
+    public float GetBonus(AttackData a)
+    {
+        return playerModelBonus.TryGetValue(a, out float b) ? b : 1f;
+    }
+
 }
