@@ -659,7 +659,7 @@ MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 7692250187141151891, guid: abfe375abf168604784348c1d8b30049, type: 3}
   m_PrefabInstance: {fileID: 1832438614011006286}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
+  m_GameObject: {fileID: 1832438614011006287}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 7a783b7301a1a554fb29173918d867c8, type: 3}
@@ -741,11 +741,47 @@ PrefabInstance:
       propertyPath: 'attacks.Array.data[2]'
       value: 
       objectReference: {fileID: 11400000, guid: f52c4148f3abdac4480f641fee8d0641, type: 2}
-    m_RemovedComponents: []
+    m_RemovedComponents:
+    - {fileID: 8699470436680107718, guid: abfe375abf168604784348c1d8b30049, type: 3}
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 3884527034228598663, guid: abfe375abf168604784348c1d8b30049, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1832438614011006288}
   m_SourcePrefab: {fileID: 100100000, guid: abfe375abf168604784348c1d8b30049, type: 3}
+--- !u!1 &1832438614011006287 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 3884527034228598663, guid: abfe375abf168604784348c1d8b30049, type: 3}
+  m_PrefabInstance: {fileID: 1832438614011006286}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &1832438614011006288
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1832438614011006287}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e73a1baa32ec8ef419ff708d9ffc7c77, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::BossBrain
+  player: {fileID: 1926535643}
+  attacks:
+  - {fileID: 11400000, guid: be5898719e77f424eb9ddadc2caf8686, type: 2}
+  - {fileID: 11400000, guid: c26ce20e2359523489224e6230221380, type: 2}
+  - {fileID: 11400000, guid: f52c4148f3abdac4480f641fee8d0641, type: 2}
+  moveSpeed: 3.5
+  turnSpeed: 360
+  stopDistance: 1.5
+  attackCooldown: 0.3
+  hitMask:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  idleColour: {r: 1, g: 1, b: 1, a: 1}
+  activeColour: {r: 1, g: 0, b: 0, a: 1}
+  recoveryColour: {r: 0.5, g: 0.5, b: 0.5, a: 1}
 --- !u!1001 &5783275460576544997
 PrefabInstance:
   m_ObjectHideFlags: 0
