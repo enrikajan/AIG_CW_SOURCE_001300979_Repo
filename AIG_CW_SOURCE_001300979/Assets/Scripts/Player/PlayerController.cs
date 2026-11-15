@@ -10,12 +10,6 @@ public class PlayerController : MonoBehaviour
     [Header("Input")]
     public InputActionAsset inputAction;
 
-    [Header("Animation")]
-    public Animator animator;
-    static readonly int SpeedHash = Animator.StringToHash("Speed");
-    static readonly int GroundedHash = Animator.StringToHash("Grounded");
-    static readonly int JumpHash = Animator.StringToHash("Jump");
-
     //input
     InputAction moveAction;
     InputAction dodgeAction;
@@ -48,7 +42,6 @@ public class PlayerController : MonoBehaviour
     void Awake()
     {
         controller = GetComponent<CharacterController>();
-        if (animator == null) animator = GetComponentInChildren<Animator>();
 
         var player = inputAction.FindActionMap("Player");
         moveAction = player.FindAction("Move");
@@ -97,18 +90,11 @@ public class PlayerController : MonoBehaviour
 
         if (!bIsDodging && controller.isGrounded && jumpAction.WasPressedThisFrame())
             verticalVelocity = Mathf.Sqrt(jumpHeight * -2f * gravity);
-        if (animator != null) animator.SetTrigger(JumpHash);
 
         verticalVelocity += gravity * dt;
 
         Vector3 velocity = horizontal + Vector3.up * verticalVelocity;
         controller.Move(velocity * dt);
-
-        if (animator != null)
-        {
-            animator.SetFloat(SpeedHash, horizontal.magnitude, 0.1f, dt);
-            animator.SetBool(GroundedHash, controller.isGrounded);
-        }
     }
 
     void StartDodge(Vector3 moveDir)
