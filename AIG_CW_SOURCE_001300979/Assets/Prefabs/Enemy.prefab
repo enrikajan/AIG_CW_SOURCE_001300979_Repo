@@ -147,6 +147,8 @@ MonoBehaviour:
   - {fileID: 11400000, guid: be5898719e77f424eb9ddadc2caf8686, type: 2}
   - {fileID: 11400000, guid: c26ce20e2359523489224e6230221380, type: 2}
   - {fileID: 11400000, guid: f52c4148f3abdac4480f641fee8d0641, type: 2}
+  - {fileID: 11400000, guid: 34a4b45385ea32546a43325f8eb592e0, type: 2}
+  - {fileID: 11400000, guid: 152b49c772b51eb4db3f39909552f778, type: 2}
   moveSpeed: 3.5
   turnSpeed: 360
   stopDistance: 1.5

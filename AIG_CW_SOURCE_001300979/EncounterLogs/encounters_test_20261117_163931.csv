@@ -1,0 +1,16 @@
+index,time,attack,distance,angle,response,damageToPlayer,damageToBoss,dodged,dodgeDirection,dodgeOffset,attackedBeforeHit,counterAttacked
+0,0.476,Lunge,8.985,0,Ignored,0,0,FALSE,None,,TRUE,FALSE
+1,2.933,Delayed Swing,2.509,94.354,Ignored,0,10,FALSE,None,,TRUE,FALSE
+2,5.14,Jab,1.182,0.028,Hit,8,10,FALSE,None,,TRUE,FALSE
+3,6.397,Swing,2.219,24.073,Hit,15,10,FALSE,None,,TRUE,FALSE
+4,8.326,Delayed Swing,2.979,79.143,Hit,15,10,TRUE,Toward,-0.904,TRUE,FALSE
+5,10.977,Lunge,4.013,0,Ignored,0,10,FALSE,None,,FALSE,TRUE
+6,13.43,Delayed Swing,2.157,-31.13,Ignored,0,10,FALSE,None,,FALSE,TRUE
+7,15.635,Jab,1.548,-122.829,Ignored,0,0,FALSE,None,,FALSE,FALSE
+8,16.888,Swing,1.08,69.691,Ignored,0,10,FALSE,None,,TRUE,FALSE
+9,18.787,Delayed Swing,2.054,0,Dodged,0,10,TRUE,Left,-0.246,TRUE,FALSE
+10,20.991,Jab,1.075,0,Hit,8,10,TRUE,Right,0.086,FALSE,FALSE
+11,22.243,Swing,1.075,107.218,Ignored,0,10,FALSE,None,,TRUE,FALSE
+,,,,,,,,,,,,
+,,,,,,,,,,,,
+,,THIS IS AFTER ATTACK TYPE INCREASED FROM 3 TO 5,,,,,,,,,,

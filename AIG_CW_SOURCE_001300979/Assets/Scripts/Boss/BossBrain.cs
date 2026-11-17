@@ -14,6 +14,7 @@ public class BossBrain : MonoBehaviour
 
     [Header("Behaviour")]
     public float attackCooldown = 0.3f;
+    public float openingDelay = 2f;
 
     [Header("Utility Scoring")]
     public float temperature = 0.3f;
@@ -44,6 +45,7 @@ public class BossBrain : MonoBehaviour
     void Start()
     {
         bb = new BossBlackboard();
+        bb.cooldownTimer = openingDelay;
         root = BuildTree();
         SetColour(idleColour);
     }
