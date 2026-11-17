@@ -13,18 +13,18 @@ public class PlayerAttack : MonoBehaviour
 
     public bool bIsAttacking { get; private set; }
     public event Action AttackStarted;
+    public event Action<AttackPhase, AttackData> PhaseEntered;
+    public event Action AttackEnded;
 
     InputAction attackAction;
     PlayerController controller;
     Health ownHealth;
-    Renderer rend;
 
     void Awake()
     {
         attackAction = inputAction.FindActionMap("Player").FindAction("Attack");
         controller = GetComponent<PlayerController>();
         ownHealth = GetComponent<Health>();
-        rend = GetComponentInChildren<Renderer>();
     }
 
     void Update()
@@ -44,10 +44,10 @@ public class PlayerAttack : MonoBehaviour
         FaceCamera();
         AttackStarted?.Invoke();
 
-        LogPhase("WINDUP");
+        PhaseEntered?.Invoke(AttackPhase.Windup, attack);
         yield return new WaitForSeconds(attack.windup);
 
-        LogPhase("ACTIVE");
+        PhaseEntered?.Invoke(AttackPhase.Active, attack);
         bool landed = false;
         float t = 0f;
         while (t < attack.active)
@@ -57,10 +57,10 @@ public class PlayerAttack : MonoBehaviour
             yield return null;
         }
 
-        LogPhase("RECOVERY");
+        PhaseEntered?.Invoke(AttackPhase.Recovery, attack);
         yield return new WaitForSeconds(attack.recovery);
 
-        LogPhase("IDLE");
+        AttackEnded?.Invoke();
         bIsAttacking = false;
     }
 
@@ -87,20 +87,10 @@ public class PlayerAttack : MonoBehaviour
             transform.rotation = Quaternion.LookRotation(f.normalized, Vector3.up);
     }
 
-    void SetColour(Color c)
-    {
-        if (rend != null) rend.material.color = c;
-    }
-
     void OnDrawGizmosSelected()
     {
         if (attack == null) return;
         Gizmos.color = Color.cyan;
         Gizmos.DrawWireSphere(transform.position + transform.forward * attack.hitForwardOffset, attack.hitRadius);
-    }
-
-    void LogPhase(string phase)
-    {
-        Debug.Log($"[{Time.time:0.00}] Player | {attack.attackName} | {phase}");
     }
 }

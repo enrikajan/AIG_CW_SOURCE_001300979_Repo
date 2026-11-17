@@ -44,8 +44,8 @@ public class GameFlow : MonoBehaviour
     void StopBoss()
     {
         if (bossHealth == null) return;
-        var boss = bossHealth.GetComponent<BossController>();
-        if (boss != null) { boss.StopAllCoroutines(); boss.enabled = false; }
+        var boss = bossHealth.GetComponent<BossBrain>();
+        if (boss != null) boss.enabled = false;
     }
 
     void End(string text)

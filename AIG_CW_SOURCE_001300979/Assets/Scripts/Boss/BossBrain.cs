@@ -24,10 +24,11 @@ public class BossBrain : MonoBehaviour
     [Header("Hit detection")]
     public LayerMask hitMask = ~0;
 
-    [Header("Debug colours")]
+    [Header("Debug")]
     public Color idleColour = Color.white;
     public Color activeColour = Color.red;
     public Color recoveryColour = Color.gray;
+    public EncounterLogger logger;
 
     BossBlackboard bb;
     Node root;
@@ -84,6 +85,7 @@ public class BossBrain : MonoBehaviour
         foreach(AttackData a in attacks)
         {
             if (a == null || dist < a.minRange || dist > a.triggerRange) continue;
+            if (bb.lastUsed.TryGetValue(a, out float usedAt) && Time.time - usedAt < a.cooldown) continue;
 
             bb.scores.Add(new AttackScore { attack = a, score = ScoreAttack(a, dist) });
 
@@ -98,7 +100,6 @@ public class BossBrain : MonoBehaviour
 
         AttackData chosen = picked.attack;
         bb.currentAttack = chosen;
-        bb.lastAttack = chosen;
         bb.lastUsed[chosen] = Time.time;
         bb.bHitLanded = false;
         EnterPhase(AttackPhase.Windup);
@@ -175,7 +176,7 @@ public class BossBrain : MonoBehaviour
             case AttackPhase.Recovery:
                 if (bb.phaseTimer >= a.recovery)
                 {
-                    LogPhase("IDLE");
+                    if (logger != null) logger.OnAttackFinished();
                     SetColour(idleColour);
                     bb.currentAttack = null;
                     bb.cooldownTimer = attackCooldown;
@@ -202,7 +203,7 @@ public class BossBrain : MonoBehaviour
     {
         bb.phase = phase;
         bb.phaseTimer = 0f;
-        LogPhase(phase.ToString().ToUpper(), bb.currentAttack);
+        if (logger != null) logger.OnPhaseEntered(phase, bb.currentAttack);
 
         switch (phase)
         {
@@ -244,12 +245,6 @@ public class BossBrain : MonoBehaviour
     void SetColour(Color c)
     {
         if (rend != null) rend.material.color = c;
-    }
-
-    void LogPhase(string phase, AttackData a = null)
-    {
-        string attackName = a != null ? a.attackName : "-";
-        Debug.Log($"[{Time.time:0.00}] Boss | {attackName} | {phase}");
     }
 
     void OnGUI()

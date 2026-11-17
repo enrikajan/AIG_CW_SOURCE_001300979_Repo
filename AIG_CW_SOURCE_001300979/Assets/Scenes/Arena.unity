@@ -630,6 +630,11 @@ PrefabInstance:
       insertIndex: -1
       addedObject: {fileID: 1776963562}
   m_SourcePrefab: {fileID: 100100000, guid: a687a766121a1f54280b09953bd10384, type: 3}
+--- !u!1 &1419932899 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 1939320366642746179, guid: 7c18d1bd9abbd9640b9a334a9e44b002, type: 3}
+  m_PrefabInstance: {fileID: 5783275460576544997}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &1453116697
 GameObject:
   m_ObjectHideFlags: 0
@@ -640,6 +645,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1453116699}
   - component: {fileID: 1453116698}
+  - component: {fileID: 1453116700}
   m_Layer: 0
   m_Name: Managers
   m_TagString: Untagged
@@ -676,6 +682,26 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1453116700
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1453116697}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 094cf606e8abd8241a4b8b651b98ac3a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::EncounterLogger
+  boss: {fileID: 1832438614011006292}
+  player: {fileID: 1926535643}
+  playerController: {fileID: 1926535648}
+  playerAttack: {fileID: 1926535653}
+  playerHealth: {fileID: 1926535647}
+  bossHealth: {fileID: 1964602098}
+  sessionLabel: test
+  writeCsv: 1
 --- !u!1001 &1505438819
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -784,12 +810,40 @@ MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 8308132221206946345, guid: 7c18d1bd9abbd9640b9a334a9e44b002, type: 3}
   m_PrefabInstance: {fileID: 5783275460576544997}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
+  m_GameObject: {fileID: 1419932899}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 7a783b7301a1a554fb29173918d867c8, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Health
+--- !u!114 &1926535648 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 7594479810797224952, guid: 7c18d1bd9abbd9640b9a334a9e44b002, type: 3}
+  m_PrefabInstance: {fileID: 5783275460576544997}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1419932899}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a308057755032974c94baca0e15cc76d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerController
+--- !u!114 &1926535653
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1419932899}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c7d65667b94ab5341a4803d031c679d5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerAttack
+  inputAction: {fileID: -944628639613478452, guid: 052faaac586de48259a63d0c4782560b, type: 3}
+  attack: {fileID: 11400000, guid: a90fbd5eccea67149abf915b2e5b495e, type: 2}
+  hitMask:
+    serializedVersion: 2
+    m_Bits: 4294967295
 --- !u!114 &1964602098 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 7692250187141151891, guid: abfe375abf168604784348c1d8b30049, type: 3}
@@ -929,6 +983,7 @@ MonoBehaviour:
   idleColour: {r: 1, g: 1, b: 1, a: 1}
   activeColour: {r: 1, g: 0, b: 0, a: 1}
   recoveryColour: {r: 0.5, g: 0.5, b: 0.5, a: 1}
+  logger: {fileID: 0}
 --- !u!4 &1832438614011006292 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 4870392620162090697, guid: abfe375abf168604784348c1d8b30049, type: 3}
@@ -1000,7 +1055,10 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 8500630641283482109, guid: 7c18d1bd9abbd9640b9a334a9e44b002, type: 3}
       insertIndex: -1
       addedObject: {fileID: 1776963561}
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 1939320366642746179, guid: 7c18d1bd9abbd9640b9a334a9e44b002, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1926535653}
   m_SourcePrefab: {fileID: 100100000, guid: 7c18d1bd9abbd9640b9a334a9e44b002, type: 3}
 --- !u!1660057539 &9223372036854775807
 SceneRoots:

@@ -16,6 +16,7 @@ public class Health : MonoBehaviour
     private void Awake()
     {
         currentHealth = maxHealth;
+        player = GetComponent<PlayerController>();
     }
 
     public bool TakeDamage(float damageAmount)
@@ -25,7 +26,6 @@ public class Health : MonoBehaviour
 
         currentHealth = Mathf.Max(0f, currentHealth - damageAmount);
         Damaged?.Invoke(damageAmount, currentHealth);
-        Debug.Log($"{name} took {damageAmount} damage, {currentHealth} left");
 
         if (bIsDead) Died?.Invoke();
         return true;

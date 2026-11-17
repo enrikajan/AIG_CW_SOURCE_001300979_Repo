@@ -24,4 +24,5 @@ MonoBehaviour:
   hitRadius: 2.5
   hitForwardOffset: 1
   lungeDistance: 0
+  cooldown: 3
   Colour: {r: 1, g: 0, b: 0, a: 1}
