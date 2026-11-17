@@ -12,6 +12,16 @@ public class PlayerModel : MonoBehaviour
     float timingW, timingSum, timingSumSq;     // dodge timing
     readonly float[] dirW = new float[5];      // dodge direction
 
+    [Header("Range")]
+    public Transform bossTransform;
+    public Transform playerTransform;
+    public float nearMax = 2.5f;
+    public float midMax = 6f;
+    public float rangeHalfLife = 20f;
+
+    public enum RangeBand { Near, Mid, Far }
+    readonly float[] rangeW = new float[3];
+
     public float DodgeRate => encounterW > 0f ? dodgeW / encounterW : 0f;
     public float TimingMean => timingW > 0f ? timingSum / timingW : 0f;
 
@@ -77,11 +87,55 @@ public class PlayerModel : MonoBehaviour
         if (r.dodgeDirection != DodgeDirection.None) dirW[(int)r.dodgeDirection] += 1f;
     }
 
+    public float RangeShare(RangeBand b)
+    {
+        float total = rangeW[0] + rangeW[1] + rangeW[2];
+        return total > 0f ? rangeW[(int)b] / total : 0f;
+    }
+
+    public RangeBand FavouredRange
+    {
+        get
+        {
+            int best = 0;
+            for (int i = 1; i < 3; i++) if (rangeW[i] > rangeW[best]) best = i;
+            return (RangeBand)best;
+        }
+    }
+
+    public float RangeConfidence
+    {
+        get
+        {
+            float total = rangeW[0] + rangeW[1] + rangeW[2];
+            return total / (total + 10f);   // about 10 faded seconds for half trust
+        }
+    }
+
+    void Update()
+    {
+        if (bossTransform == null || playerTransform == null) return;
+
+        // fade old time, then add this frame
+        float fade = Mathf.Pow(0.5f, Time.deltaTime / rangeHalfLife);
+        for (int i = 0; i < 3; i++) rangeW[i] *= fade;
+
+        Vector3 d = bossTransform.position - playerTransform.position;
+        d.y = 0f;
+        float dist = d.magnitude;
+        RangeBand band = dist < nearMax ? RangeBand.Near : dist < midMax ? RangeBand.Mid : RangeBand.Far;
+        rangeW[(int)band] += Time.deltaTime;
+    }
+
     void OnGUI()
     {
         if (!showDebug) return;
         GUI.Label(new Rect(10, 60, 600, 20),
             $"Model: dodge rate {DodgeRate:P0} | timing {TimingMean:0.00}s, consistency {TimingConsistency:0.00} | " +
             $"favours {FavouredDirection}, bias {DirectionBias:0.00} | confidence {Confidence:0.00}");
+
+        GUI.Label(new Rect(10, 80, 600, 20),
+    $"Range: near {RangeShare(RangeBand.Near):P0}  mid {RangeShare(RangeBand.Mid):P0}  " +
+    $"far {RangeShare(RangeBand.Far):P0}  favours {FavouredRange}  conf {RangeConfidence:0.00}");
     }
 }

@@ -721,6 +721,11 @@ MonoBehaviour:
   samplesForHalfConfidence: 4
   maxTimingSpread: 0.3
   showDebug: 1
+  bossTransform: {fileID: 1832438614011006292}
+  playerTransform: {fileID: 1926535643}
+  nearMax: 2.5
+  midMax: 6
+  rangeHalfLife: 20
 --- !u!1 &1776963560 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 919132149155446097, guid: a687a766121a1f54280b09953bd10384, type: 3}

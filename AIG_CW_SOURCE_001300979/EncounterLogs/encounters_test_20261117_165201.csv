@@ -1,0 +1,7 @@
+index,time,attack,distance,angle,response,damageToPlayer,damageToBoss,dodged,dodgeDirection,dodgeOffset,attackedBeforeHit,counterAttacked
+0,2.036,HeavySlam,2.993,0.000,Hit,30.000,0.000,False,None,,False,False
+1,4.946,Jab,1.062,67.973,Ignored,0.000,0.000,False,None,,False,False
+2,6.197,HeavySlam,1.008,0.000,Hit,30.000,0.000,False,None,,False,False
+3,9.102,Delayed Swing,1.069,0.000,Hit,15.000,0.000,False,None,,False,False
+4,11.308,Jab,1.053,0.000,Hit,8.000,0.000,False,None,,False,False
+5,12.567,HeavySlam,1.505,-44.313,Hit,30.000,0.000,False,None,,False,False

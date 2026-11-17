@@ -1,0 +1,9 @@
+index,time,attack,distance,angle,response,damageToPlayer,damageToBoss,dodged,dodgeDirection,dodgeOffset,attackedBeforeHit,counterAttacked
+0,2.148,Delayed Swing,2.989,0.000,Hit,15.000,0.000,False,None,,False,False
+1,4.349,Swing,1.469,0.000,Hit,15.000,0.000,False,None,,False,False
+2,6.255,Jab,1.469,0.000,Hit,8.000,0.000,False,None,,False,False
+3,7.504,Delayed Swing,1.469,0.000,Hit,15.000,0.000,False,None,,False,False
+4,9.709,Swing,1.486,-102.677,Ignored,0.000,0.000,False,None,,False,False
+5,11.617,Delayed Swing,1.050,68.324,Ignored,0.000,0.000,False,None,,False,False
+6,13.827,Jab,1.210,0.000,Hit,8.000,0.000,False,None,,False,False
+7,15.084,Swing,1.210,0.000,Hit,15.000,0.000,False,None,,False,False
