@@ -646,6 +646,7 @@ GameObject:
   - component: {fileID: 1453116699}
   - component: {fileID: 1453116698}
   - component: {fileID: 1453116700}
+  - component: {fileID: 1453116701}
   m_Layer: 0
   m_Name: Managers
   m_TagString: Untagged
@@ -702,72 +703,24 @@ MonoBehaviour:
   bossHealth: {fileID: 1964602098}
   sessionLabel: test
   writeCsv: 1
---- !u!1001 &1505438819
-PrefabInstance:
+  logPhases: 1
+--- !u!114 &1453116701
+MonoBehaviour:
   m_ObjectHideFlags: 0
-  serializedVersion: 2
-  m_Modification:
-    serializedVersion: 3
-    m_TransformParent: {fileID: 1832438614011006292}
-    m_Modifications:
-    - target: {fileID: 100010, guid: 9ba437e07b4055c4aa4e2a95cbac09ae, type: 3}
-      propertyPath: m_Name
-      value: Base mesh
-      objectReference: {fileID: 0}
-    - target: {fileID: 400010, guid: 9ba437e07b4055c4aa4e2a95cbac09ae, type: 3}
-      propertyPath: m_LocalPosition.x
-      value: -0.001
-      objectReference: {fileID: 0}
-    - target: {fileID: 400010, guid: 9ba437e07b4055c4aa4e2a95cbac09ae, type: 3}
-      propertyPath: m_LocalPosition.y
-      value: -1.146
-      objectReference: {fileID: 0}
-    - target: {fileID: 400010, guid: 9ba437e07b4055c4aa4e2a95cbac09ae, type: 3}
-      propertyPath: m_LocalPosition.z
-      value: -0.011
-      objectReference: {fileID: 0}
-    - target: {fileID: 400010, guid: 9ba437e07b4055c4aa4e2a95cbac09ae, type: 3}
-      propertyPath: m_LocalRotation.w
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 400010, guid: 9ba437e07b4055c4aa4e2a95cbac09ae, type: 3}
-      propertyPath: m_LocalRotation.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 400010, guid: 9ba437e07b4055c4aa4e2a95cbac09ae, type: 3}
-      propertyPath: m_LocalRotation.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 400010, guid: 9ba437e07b4055c4aa4e2a95cbac09ae, type: 3}
-      propertyPath: m_LocalRotation.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 400010, guid: 9ba437e07b4055c4aa4e2a95cbac09ae, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 400010, guid: 9ba437e07b4055c4aa4e2a95cbac09ae, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 400010, guid: 9ba437e07b4055c4aa4e2a95cbac09ae, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 9500000, guid: 9ba437e07b4055c4aa4e2a95cbac09ae, type: 3}
-      propertyPath: m_Controller
-      value: 
-      objectReference: {fileID: 9100000, guid: 1de06482cfbd46241acdcd40f595778c, type: 2}
-    m_RemovedComponents: []
-    m_RemovedGameObjects: []
-    m_AddedGameObjects: []
-    m_AddedComponents: []
-  m_SourcePrefab: {fileID: 100100000, guid: 9ba437e07b4055c4aa4e2a95cbac09ae, type: 3}
---- !u!4 &1505438820 stripped
-Transform:
-  m_CorrespondingSourceObject: {fileID: 400010, guid: 9ba437e07b4055c4aa4e2a95cbac09ae, type: 3}
-  m_PrefabInstance: {fileID: 1505438819}
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1453116697}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1a52bf0d1fc95b94d8f8032fe2066026, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerModel
+  logger: {fileID: 1453116700}
+  memory: 0.95
+  samplesForHalfConfidence: 4
+  maxTimingSpread: 0.3
+  showDebug: 1
 --- !u!1 &1776963560 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 919132149155446097, guid: a687a766121a1f54280b09953bd10384, type: 3}
@@ -849,7 +802,7 @@ MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 7692250187141151891, guid: abfe375abf168604784348c1d8b30049, type: 3}
   m_PrefabInstance: {fileID: 1832438614011006286}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1832438614011006287}
+  m_GameObject: {fileID: 0}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 7a783b7301a1a554fb29173918d867c8, type: 3}
@@ -907,83 +860,19 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: 8699470436680107718, guid: abfe375abf168604784348c1d8b30049, type: 3}
-      propertyPath: attack
+    - target: {fileID: 5670815264493577776, guid: abfe375abf168604784348c1d8b30049, type: 3}
+      propertyPath: logger
       value: 
-      objectReference: {fileID: 11400000, guid: f52c4148f3abdac4480f641fee8d0641, type: 2}
-    - target: {fileID: 8699470436680107718, guid: abfe375abf168604784348c1d8b30049, type: 3}
+      objectReference: {fileID: 1453116700}
+    - target: {fileID: 5670815264493577776, guid: abfe375abf168604784348c1d8b30049, type: 3}
       propertyPath: player
       value: 
       objectReference: {fileID: 1926535643}
-    - target: {fileID: 8699470436680107718, guid: abfe375abf168604784348c1d8b30049, type: 3}
-      propertyPath: attacks.Array.size
-      value: 3
-      objectReference: {fileID: 0}
-    - target: {fileID: 8699470436680107718, guid: abfe375abf168604784348c1d8b30049, type: 3}
-      propertyPath: 'attacks.Array.data[0]'
-      value: 
-      objectReference: {fileID: 11400000, guid: be5898719e77f424eb9ddadc2caf8686, type: 2}
-    - target: {fileID: 8699470436680107718, guid: abfe375abf168604784348c1d8b30049, type: 3}
-      propertyPath: 'attacks.Array.data[1]'
-      value: 
-      objectReference: {fileID: 11400000, guid: c26ce20e2359523489224e6230221380, type: 2}
-    - target: {fileID: 8699470436680107718, guid: abfe375abf168604784348c1d8b30049, type: 3}
-      propertyPath: 'attacks.Array.data[2]'
-      value: 
-      objectReference: {fileID: 11400000, guid: f52c4148f3abdac4480f641fee8d0641, type: 2}
-    - target: {fileID: 9172654208850515209, guid: abfe375abf168604784348c1d8b30049, type: 3}
-      propertyPath: m_Enabled
-      value: 0
-      objectReference: {fileID: 0}
-    m_RemovedComponents:
-    - {fileID: 8699470436680107718, guid: abfe375abf168604784348c1d8b30049, type: 3}
+    m_RemovedComponents: []
     m_RemovedGameObjects: []
-    m_AddedGameObjects:
-    - targetCorrespondingSourceObject: {fileID: 4870392620162090697, guid: abfe375abf168604784348c1d8b30049, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 1505438820}
-    m_AddedComponents:
-    - targetCorrespondingSourceObject: {fileID: 3884527034228598663, guid: abfe375abf168604784348c1d8b30049, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 1832438614011006288}
+    m_AddedGameObjects: []
+    m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: abfe375abf168604784348c1d8b30049, type: 3}
---- !u!1 &1832438614011006287 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 3884527034228598663, guid: abfe375abf168604784348c1d8b30049, type: 3}
-  m_PrefabInstance: {fileID: 1832438614011006286}
-  m_PrefabAsset: {fileID: 0}
---- !u!114 &1832438614011006288
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1832438614011006287}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: e73a1baa32ec8ef419ff708d9ffc7c77, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::BossBrain
-  player: {fileID: 1926535643}
-  attacks:
-  - {fileID: 11400000, guid: be5898719e77f424eb9ddadc2caf8686, type: 2}
-  - {fileID: 11400000, guid: c26ce20e2359523489224e6230221380, type: 2}
-  - {fileID: 11400000, guid: f52c4148f3abdac4480f641fee8d0641, type: 2}
-  moveSpeed: 3.5
-  turnSpeed: 360
-  stopDistance: 1.5
-  attackCooldown: 0.3
-  temperature: 0.3
-  varietyWindow: 6
-  minVariety: 0.2
-  bShowDebug: 1
-  hitMask:
-    serializedVersion: 2
-    m_Bits: 4294967295
-  idleColour: {r: 1, g: 1, b: 1, a: 1}
-  activeColour: {r: 1, g: 0, b: 0, a: 1}
-  recoveryColour: {r: 0.5, g: 0.5, b: 0.5, a: 1}
-  logger: {fileID: 0}
 --- !u!4 &1832438614011006292 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 4870392620162090697, guid: abfe375abf168604784348c1d8b30049, type: 3}

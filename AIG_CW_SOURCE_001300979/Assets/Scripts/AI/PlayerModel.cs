@@ -2,15 +2,86 @@ using UnityEngine;
 
 public class PlayerModel : MonoBehaviour
 {
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
+    public EncounterLogger logger;
+    [Range(0.5f, 0.99f)] public float memory = 0.95f;
+    public float samplesForHalfConfidence = 4f;
+    public float maxTimingSpread = 0.3f;
+    public bool showDebug = true;
+
+    float encounterW, dodgeW;                  // dodge rate
+    float timingW, timingSum, timingSumSq;     // dodge timing
+    readonly float[] dirW = new float[5];      // dodge direction
+
+    public float DodgeRate => encounterW > 0f ? dodgeW / encounterW : 0f;
+    public float TimingMean => timingW > 0f ? timingSum / timingW : 0f;
+
+    public float TimingConsistency
     {
-        
+        get
+        {
+            if (timingW <= 0f) return 0f;
+            float variance = Mathf.Max(0f, timingSumSq / timingW - TimingMean * TimingMean);
+            return 1f - Mathf.Clamp01(Mathf.Sqrt(variance) / maxTimingSpread);
+        }
     }
 
-    // Update is called once per frame
-    void Update()
+    public DodgeDirection FavouredDirection
     {
-        
+        get
+        {
+            DodgeDirection best = DodgeDirection.None;
+            float bestW = 0f;
+            for (int i = 0; i < dirW.Length; i++)
+                if (dirW[i] > bestW) { bestW = dirW[i]; best = (DodgeDirection)i; }
+            return best;
+        }
+    }
+
+    public float DirectionBias
+    {
+        get
+        {
+            float total = 0f;
+            foreach (float w in dirW) total += w;
+            if (total <= 0f) return 0f;
+            float top = dirW[(int)FavouredDirection] / total;
+            return Mathf.Clamp01((top - 0.25f) / 0.75f);
+        }
+    }
+
+    public float Confidence => encounterW / (encounterW + samplesForHalfConfidence);
+
+    void OnEnable()
+    {
+        if (logger == null) logger = GetComponent<EncounterLogger>();
+        if (logger != null) logger.EncounterRecorded += OnEncounter;
+    }
+    void OnDisable() { if (logger != null) logger.EncounterRecorded -= OnEncounter; }
+
+    void OnEncounter(EncounterRecord r)
+    {
+        Debug.Log("PlayerModel got an encounter");
+
+        encounterW = encounterW * memory + 1f;
+        dodgeW = dodgeW * memory + (r.dodged ? 1f : 0f);
+        if (!r.dodged) return;
+
+        if (!float.IsNaN(r.dodgeOffset))
+        {
+            timingW = timingW * memory + 1f;
+            timingSum = timingSum * memory + r.dodgeOffset;
+            timingSumSq = timingSumSq * memory + r.dodgeOffset * r.dodgeOffset;
+        }
+
+        for (int i = 0; i < dirW.Length; i++) dirW[i] *= memory;
+        if (r.dodgeDirection != DodgeDirection.None) dirW[(int)r.dodgeDirection] += 1f;
+    }
+
+    void OnGUI()
+    {
+        if (!showDebug) return;
+        GUI.Label(new Rect(10, 60, 600, 20),
+            $"Model: dodge rate {DodgeRate:P0} | timing {TimingMean:0.00}s, consistency {TimingConsistency:0.00} | " +
+            $"favours {FavouredDirection}, bias {DirectionBias:0.00} | confidence {Confidence:0.00}");
     }
 }
