@@ -60,6 +60,16 @@ public class PlayerModel : MonoBehaviour
     }
 
     public float Confidence => encounterW / (encounterW + samplesForHalfConfidence);
+    public float TimingConfidence => encounterW / (encounterW + samplesForHalfConfidence);
+    public float DirectionConfidence
+    {
+        get
+        {
+            float total = 0f;
+            foreach (float w in dirW) total += w;
+            return total / (total + samplesForHalfConfidence);
+        }
+    }
 
     void OnEnable()
     {
@@ -76,9 +86,10 @@ public class PlayerModel : MonoBehaviour
 
         if (!float.IsNaN(r.dodgeOffset))
         {
+            float offset = r.dodgeOffset + r.windupExtra;
             timingW = timingW * memory + 1f;
-            timingSum = timingSum * memory + r.dodgeOffset;
-            timingSumSq = timingSumSq * memory + r.dodgeOffset * r.dodgeOffset;
+            timingSum = timingSum * memory + offset;
+            timingSumSq = timingSumSq * memory + offset * offset;
         }
 
         for (int i = 0; i < dirW.Length; i++) dirW[i] *= memory;
@@ -129,7 +140,7 @@ public class PlayerModel : MonoBehaviour
     {
         if (!showDebug) return;
         GUI.Label(new Rect(10, 60, 600, 20),
-            $"Model: dodge rate {DodgeRate:P0} | timing {TimingMean:0.00}s, consistency {TimingConsistency:0.00} | " +
+            $"Model: dodge rate {DodgeRate:P0} | timing {TimingMean:0.00}s, consistency {TimingConsistency:0.00} (conf {TimingConfidence:0.00}) | " +
             $"favours {FavouredDirection}, bias {DirectionBias:0.00} | confidence {Confidence:0.00}");
 
         GUI.Label(new Rect(10, 80, 600, 20),

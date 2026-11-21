@@ -38,4 +38,14 @@ public class BossBlackboard
         return playerModelBonus.TryGetValue(a, out float b) ? b : 1f;
     }
 
+    public float windup, active, recovery;
+    public float windupExtra;
+
+    public readonly Dictionary<AttackData, float> windupExtraFor = new Dictionary<AttackData, float>();
+
+    public float GetWindupExtra(AttackData a)
+    {
+        return windupExtraFor.TryGetValue(a, out float e) ? e : 0f;
+    }
+
 }

@@ -32,6 +32,7 @@ public class BossBrain : MonoBehaviour
     public EncounterLogger logger;
 
     BossBlackboard bb;
+    public BossBlackboard Blackboard => bb;
     Node root;
     Renderer rend;
     Health ownHealth;
@@ -104,6 +105,11 @@ public class BossBrain : MonoBehaviour
         bb.currentAttack = chosen;
         bb.lastUsed[chosen] = Time.time;
         bb.bHitLanded = false;
+        bb.windupExtra = bb.GetWindupExtra(chosen);
+        bb.windup = chosen.windup + bb.windupExtra;
+        bb.active = chosen.active;
+        bb.recovery = chosen.recovery;
+
         EnterPhase(AttackPhase.Windup);
         return NodeState.Success;
     }
@@ -160,23 +166,23 @@ public class BossBrain : MonoBehaviour
         switch (bb.phase)
         {
             case AttackPhase.Windup:
-                if (bb.phaseTimer >= a.windup) EnterPhase(AttackPhase.Active);
+                if (bb.phaseTimer >= bb.windup) EnterPhase(AttackPhase.Active);
                 break;
 
             case AttackPhase.Active:
                 if (a.active > 0f && a.lungeDistance > 0f && ToPlayerFlat().magnitude > stopDistance)
                 {
-                    float lungeSpeed = a.lungeDistance / a.active;
+                    float lungeSpeed = a.lungeDistance / bb.active;
                     transform.position += transform.forward * lungeSpeed * Time.deltaTime;
                 }
 
                 if (!bb.bHitLanded) bb.bHitLanded = TryHit(a);
 
-                if (bb.phaseTimer >= a.active) EnterPhase(AttackPhase.Recovery);
+                if (bb.phaseTimer >= bb.active) EnterPhase(AttackPhase.Recovery);
                 break;
 
             case AttackPhase.Recovery:
-                if (bb.phaseTimer >= a.recovery)
+                if (bb.phaseTimer >= bb.recovery)
                 {
                     if (logger != null) logger.OnAttackFinished();
                     SetColour(idleColour);
@@ -205,7 +211,7 @@ public class BossBrain : MonoBehaviour
     {
         bb.phase = phase;
         bb.phaseTimer = 0f;
-        if (logger != null) logger.OnPhaseEntered(phase, bb.currentAttack);
+        if (logger != null) logger.OnPhaseEntered(phase, bb.currentAttack, bb.windupExtra);
 
         switch (phase)
         {

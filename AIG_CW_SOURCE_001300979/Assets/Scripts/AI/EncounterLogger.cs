@@ -71,13 +71,13 @@ public class EncounterLogger : MonoBehaviour
 
     // ----------------called by BossBrain---------------------------------
 
-    public void OnPhaseEntered(AttackPhase newPhase, AttackData attack)
+    public void OnPhaseEntered(AttackPhase newPhase, AttackData attack, float windupExtra = 0f)
     {
         phase = newPhase;
         LogPhase("Boss", attack.attackName, newPhase.ToString().ToUpper());
 
         if (newPhase == AttackPhase.Windup)
-            Begin(attack);
+            Begin(attack, windupExtra);
         else if (newPhase == AttackPhase.Active && current != null)
             activeStartTime = Time.time;
     }
@@ -90,7 +90,7 @@ public class EncounterLogger : MonoBehaviour
 
     // -------------------recording------------------------------
 
-    void Begin(AttackData attack)
+    void Begin(AttackData attack, float windupExtra)
     {
         Finalise();   // closes the previous one if it never finished
 
@@ -103,7 +103,8 @@ public class EncounterLogger : MonoBehaviour
             time = Time.time,
             attackName = attack.attackName,
             distance = toPlayer.magnitude,
-            angle = Vector3.SignedAngle(boss.forward, toPlayer, Vector3.up)
+            angle = Vector3.SignedAngle(boss.forward, toPlayer, Vector3.up),
+            windupExtra = windupExtra
         };
 
         dodges.Clear();
@@ -202,7 +203,7 @@ public class EncounterLogger : MonoBehaviour
 
         var sb = new StringBuilder();
         sb.AppendLine("index,time,attack,distance,angle,response,damageToPlayer,damageToBoss," +
-                      "dodged,dodgeDirection,dodgeOffset,attackedBeforeHit,counterAttacked");
+                      "dodged,dodgeDirection,dodgeOffset,attackedBeforeHit,counterAttacked,windupExtra");
 
         foreach (EncounterRecord r in records)
         {
@@ -219,7 +220,8 @@ public class EncounterLogger : MonoBehaviour
                 r.dodgeDirection,
                 float.IsNaN(r.dodgeOffset) ? "" : F(r.dodgeOffset),
                 r.attackedBeforeHit,
-                r.counterAttacked));
+                r.counterAttacked,
+                F(r.windupExtra)));
         }
 
         File.WriteAllText(file, sb.ToString());
@@ -276,6 +278,6 @@ public class EncounterRecord //boss attack and player response
     // outcome
     public float damageToPlayer;
     public float damageToBoss;       // damage the boss took until its recovery ended
-
+    public float windupExtra;
     
 }

@@ -1,0 +1,2 @@
+index,time,attack,distance,angle,response,damageToPlayer,damageToBoss,dodged,dodgeDirection,dodgeOffset,attackedBeforeHit,counterAttacked
+0,93.283,HeavySlam,2.992,0.020,Hit,30.000,0.000,False,None,,False,False

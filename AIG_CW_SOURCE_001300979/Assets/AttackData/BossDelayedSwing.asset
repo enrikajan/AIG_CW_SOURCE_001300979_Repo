@@ -20,6 +20,9 @@ MonoBehaviour:
   triggerRange: 3
   baseWeight: 1
   preferredRange: 1.8
+  vsRollSpam: 1
+  vsSideBias: 0
+  vsKiter: 0
   damage: 15
   hitRadius: 1.5
   hitForwardOffset: 1.5

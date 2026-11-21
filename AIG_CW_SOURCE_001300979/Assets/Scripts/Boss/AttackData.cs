@@ -18,6 +18,11 @@ public class AttackData : ScriptableObject
     public float baseWeight = 1f;
     public float preferredRange = 1.5f;
 
+    [Header("Counters")]
+    [Range(0f, 1f)] public float vsRollSpam = 0f;
+    [Range(0f, 1f)] public float vsSideBias = 0f;
+    [Range(0f, 1f)] public float vsKiter = 0f; //player keeps away from boss
+
     [Header("Hitbox")]
     public float damage = 15f;
     public float hitRadius = 1.5f;

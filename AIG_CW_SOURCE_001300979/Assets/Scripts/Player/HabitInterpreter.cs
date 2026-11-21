@@ -1,0 +1,83 @@
+using UnityEngine;
+
+public class HabitInterpreter : MonoBehaviour
+{
+    [Header("References")]
+    public PlayerModel model;
+    public BossBrain boss;
+    public PlayerController player;
+
+    [Header("Adaptation")]
+    public bool adaptationEnabled = true;
+    public float maxBonus = 1.5f;
+    public float updateInterval = 0.25f;
+    public bool showDebug = true;
+    public float delayMargin = 0.1f;
+    public float maxWindupExtra = 0.4f;
+
+    public float RollSpam { get; private set; }
+    public float SideBias { get; private set; }
+    public float Kiter { get; private set; }
+    public float Delay { get; private set; }
+
+    float timer;
+
+    void Update()
+    {
+        if (model == null || boss == null || boss.Blackboard == null) return;
+
+        timer -= Time.deltaTime;
+        if (timer > 0f) return;
+        timer = updateInterval;
+
+        Interpret();
+        Decide(boss.Blackboard);
+    }
+
+    void Interpret()
+    {
+        RollSpam = model.DodgeRate * model.Confidence
+                 * model.TimingConsistency * model.TimingConfidence;
+
+        SideBias = model.DirectionBias * model.DirectionConfidence;
+
+        float far = model.RangeShare(PlayerModel.RangeBand.Far);
+        Kiter = Mathf.Clamp01((far - 1f / 3f) / (2f / 3f)) * model.RangeConfidence;
+    }
+
+    void Decide(BossBlackboard bb)
+    {
+        bb.playerModelBonus.Clear();
+        bb.windupExtraFor.Clear();
+        Delay = 0f;
+        if (!adaptationEnabled) return;
+
+        foreach (AttackData a in boss.attacks)
+        {
+            if (a == null) continue;
+            float counter = RollSpam * a.vsRollSpam + SideBias * a.vsSideBias + Kiter * a.vsKiter;
+            bb.playerModelBonus[a] = 1f + maxBonus * Mathf.Clamp01(counter);
+        }
+
+        if (player == null) return;
+
+        float needed = model.TimingMean + player.invincibleDuration + delayMargin;
+        Delay = Mathf.Clamp(needed, 0f, maxWindupExtra);
+
+        foreach (AttackData a in boss.attacks)
+        {
+            if (a == null) continue;
+            bb.windupExtraFor[a] = Delay * RollSpam * a.vsRollSpam;
+        }
+
+
+    }
+
+    void OnGUI()
+    {
+        if (!showDebug) return;
+        GUI.Label(new Rect(10, 100, 800, 20),
+            $"Habits: roll-spam {RollSpam:0.00} | side bias {SideBias:0.00} ({model.FavouredDirection}) | " +
+            $"kiter {Kiter:0.00} | adaptation {(adaptationEnabled ? "ON" : "OFF")}");
+    }
+}

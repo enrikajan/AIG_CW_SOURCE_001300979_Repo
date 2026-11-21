@@ -726,6 +726,11 @@ MonoBehaviour:
   nearMax: 2.5
   midMax: 6
   rangeHalfLife: 20
+--- !u!1 &1509273963 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 3884527034228598663, guid: abfe375abf168604784348c1d8b30049, type: 3}
+  m_PrefabInstance: {fileID: 1832438614011006286}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &1776963560 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 919132149155446097, guid: a687a766121a1f54280b09953bd10384, type: 3}
@@ -807,7 +812,7 @@ MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 7692250187141151891, guid: abfe375abf168604784348c1d8b30049, type: 3}
   m_PrefabInstance: {fileID: 1832438614011006286}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
+  m_GameObject: {fileID: 1509273963}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 7a783b7301a1a554fb29173918d867c8, type: 3}
@@ -876,13 +881,48 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 3884527034228598663, guid: abfe375abf168604784348c1d8b30049, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1832438614011006297}
   m_SourcePrefab: {fileID: 100100000, guid: abfe375abf168604784348c1d8b30049, type: 3}
 --- !u!4 &1832438614011006292 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 4870392620162090697, guid: abfe375abf168604784348c1d8b30049, type: 3}
   m_PrefabInstance: {fileID: 1832438614011006286}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &1832438614011006293 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 5670815264493577776, guid: abfe375abf168604784348c1d8b30049, type: 3}
+  m_PrefabInstance: {fileID: 1832438614011006286}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1509273963}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e73a1baa32ec8ef419ff708d9ffc7c77, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::BossBrain
+--- !u!114 &1832438614011006297
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1509273963}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ba86e4a7d7ffbe840887b4d2d8c89631, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::HabitInterpreter
+  model: {fileID: 1453116701}
+  boss: {fileID: 1832438614011006293}
+  player: {fileID: 0}
+  adaptationEnabled: 1
+  maxBonus: 1.5
+  updateInterval: 0.25
+  showDebug: 1
+  delayMargin: 0.1
+  maxWindupExtra: 0.4
 --- !u!1001 &5783275460576544997
 PrefabInstance:
   m_ObjectHideFlags: 0

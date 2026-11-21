@@ -1,0 +1,23 @@
+index,time,attack,distance,angle,response,damageToPlayer,damageToBoss,dodged,dodgeDirection,dodgeOffset,attackedBeforeHit,counterAttacked,windupExtra
+0,2.187,HeavySlam,2.995,0.020,Dodged,0.000,0.000,True,Left,-0.758,False,False,0.000
+1,5.090,Delayed Swing,2.551,0.000,Dodged,0.000,0.000,True,Left,-0.648,False,False,0.000
+2,7.821,HeavySlam,2.998,0.000,Dodged,0.000,0.000,True,Left,-0.069,False,False,0.000
+3,10.729,Lunge,4.122,5.471,Dodged,0.000,0.000,True,Toward,-0.425,False,False,0.000
+4,14.130,HeavySlam,2.973,0.000,Hit,30.000,0.000,False,None,,False,False,0.000
+5,17.031,Swing,2.298,0.000,Dodged,0.000,0.000,True,Left,-0.214,False,False,0.000
+6,19.192,HeavySlam,2.986,0.000,Dodged,0.000,0.000,True,Left,-0.716,False,False,0.000
+7,22.266,Delayed Swing,2.994,0.000,Dodged,0.000,0.000,True,Toward,-0.539,False,False,0.000
+8,24.468,Lunge,4.676,-67.090,Dodged,0.000,0.000,True,Left,-0.236,False,False,0.000
+9,27.236,HeavySlam,2.993,0.000,Dodged,0.000,0.000,True,Left,-0.898,False,False,0.000
+10,30.579,Delayed Swing,2.991,0.000,Dodged,0.000,0.000,True,Left,0.000,False,False,0.000
+11,32.783,Lunge,4.603,27.724,Ignored,0.000,0.000,False,None,,False,False,0.000
+12,37.415,Delayed Swing,2.999,0.000,Dodged,0.000,0.000,True,Left,-0.601,False,False,0.000
+13,39.783,HeavySlam,2.994,0.000,Dodged,0.000,0.000,True,Left,-0.967,False,False,0.000
+14,42.735,Delayed Swing,2.982,0.000,Dodged,0.000,0.000,True,Left,-0.944,False,False,0.000
+15,44.938,HeavySlam,2.866,19.965,Dodged,0.000,0.000,True,Left,-0.972,False,False,0.000
+16,47.842,Delayed Swing,2.584,-29.020,Hit,15.000,0.000,False,None,,False,False,0.000
+17,50.185,HeavySlam,2.988,0.000,Hit,30.000,0.000,True,Left,-0.174,False,False,0.000
+18,53.090,Delayed Swing,2.609,-4.529,Ignored,0.000,0.000,False,None,,False,False,0.000
+19,55.298,Lunge,4.046,60.637,Dodged,0.000,0.000,True,Left,0.449,False,False,0.000
+20,58.850,HeavySlam,2.996,0.000,Dodged,0.000,0.000,True,Toward,-0.926,False,False,0.000
+21,61.878,HeavySlam,2.991,0.000,Hit,30.000,0.000,True,Left,0.000,False,False,0.000
