@@ -70,8 +70,6 @@ public class PlayerModel : MonoBehaviour
 
     void OnEncounter(EncounterRecord r)
     {
-        Debug.Log("PlayerModel got an encounter");
-
         encounterW = encounterW * memory + 1f;
         dodgeW = dodgeW * memory + (r.dodged ? 1f : 0f);
         if (!r.dodged) return;
