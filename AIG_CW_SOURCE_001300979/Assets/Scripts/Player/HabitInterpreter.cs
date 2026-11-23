@@ -15,6 +15,10 @@ public class HabitInterpreter : MonoBehaviour
     public float delayMargin = 0.1f;
     public float maxWindupExtra = 0.4f;
 
+    [Header("Tracking")]
+    public float maxTrackTurn = 180f;
+    public float maxDodgeLead = 2f;
+
     public float RollSpam { get; private set; }
     public float SideBias { get; private set; }
     public float Kiter { get; private set; }
@@ -49,6 +53,8 @@ public class HabitInterpreter : MonoBehaviour
     {
         bb.playerModelBonus.Clear();
         bb.windupExtraFor.Clear();
+        bb.trackingFor.Clear();
+        bb.dodgeLead = 0f;
         Delay = 0f;
         if (!adaptationEnabled) return;
 
@@ -70,7 +76,14 @@ public class HabitInterpreter : MonoBehaviour
             bb.windupExtraFor[a] = Delay * RollSpam * a.vsRollSpam;
         }
 
+        bb.favouredDodge = model.FavouredDirection;
+        bb.dodgeLead = maxDodgeLead * SideBias;
 
+        foreach (AttackData a in boss.attacks)
+        {
+            if (a == null) continue;
+            bb.trackingFor[a] = maxTrackTurn * SideBias * a.vsSideBias;
+        }
     }
 
     void OnGUI()

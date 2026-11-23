@@ -15,6 +15,7 @@ public class BossBrain : MonoBehaviour
     [Header("Behaviour")]
     public float attackCooldown = 0.3f;
     public float openingDelay = 2f;
+    public float maxAttackAngle = 20f;
 
     [Header("Utility Scoring")]
     public float temperature = 0.3f;
@@ -37,6 +38,7 @@ public class BossBrain : MonoBehaviour
     Renderer rend;
     Health ownHealth;
 
+
     void Awake()
     {
         rend = GetComponentInChildren<Renderer>();
@@ -57,8 +59,8 @@ public class BossBrain : MonoBehaviour
 
         bb.cooldownTimer -= Time.deltaTime;
 
-        //boss stops turning once commits to an attack
-        if (bb.currentAttack == null) FaceDirection(ToPlayerFlat());
+        if (bb.currentAttack == null) FaceDirection(ToPlayerFlat(), turnSpeed);
+        else if (bb.trackTurnSpeed > 0f && bb.phase != AttackPhase.Recovery) TrackDuringAttack();
 
         root.Tick();
     }
@@ -72,6 +74,7 @@ public class BossBrain : MonoBehaviour
 
             new Sequence("Start attack",
                 new ConditionNode("Cooldown ready?", () => bb.cooldownTimer <= 0f),
+                new ConditionNode("FacingPlayer?", IsFacingPlayer),
                 new ActionNode("Choose attack", ChooseAttack),
                 new ActionNode("Run attack", RunAttack)),
 
@@ -109,9 +112,14 @@ public class BossBrain : MonoBehaviour
         bb.windup = chosen.windup + bb.windupExtra;
         bb.active = chosen.active;
         bb.recovery = chosen.recovery;
+        bb.trackTurnSpeed = bb.GetTracking(chosen);
 
         EnterPhase(AttackPhase.Windup);
+
+        Debug.Log($"[Track] {chosen.attackName} turn {bb.trackTurnSpeed:0}°/s lead {bb.dodgeLead:0.0}m favours {bb.favouredDodge}");
+
         return NodeState.Success;
+
     }
 
     float ScoreAttack (AttackData a , float dist)
@@ -205,6 +213,53 @@ public class BossBrain : MonoBehaviour
         return NodeState.Running;
     }
 
+    void FaceDirection(Vector3 dir, float speed)
+    {
+        if (dir.sqrMagnitude < 0.0001f) return;
+        Quaternion target = Quaternion.LookRotation(dir, Vector3.up);
+        transform.rotation = Quaternion.RotateTowards(transform.rotation, target, speed * Time.deltaTime);
+    }
+
+    /*void TrackDuringAttack()
+    {
+        Vector3 aim = ToPlayerFlat();
+        if (bb.phase == AttackPhase.Windup) aim += DodgeLeadOffset();
+        FaceDirection(aim, bb.trackTurnSpeed);
+    }*/
+
+    void TrackDuringAttack() //temporary to see where enemy is facing easier
+    {
+        Vector3 toPlayer = ToPlayerFlat();
+        Vector3 lead = bb.phase == AttackPhase.Windup ? DodgeLeadOffset() : Vector3.zero;
+        Vector3 aim = toPlayer + lead;
+        FaceDirection(aim, bb.trackTurnSpeed);
+
+        Vector3 eye = transform.position + Vector3.up;
+        Debug.DrawRay(eye, transform.forward * 3f, Color.red);
+        Debug.DrawLine(eye, eye + aim, Color.yellow);
+        Debug.DrawLine(eye + toPlayer, eye + aim, Color.cyan);
+    }
+
+    Vector3 DodgeLeadOffset()
+    {
+        if (bb.dodgeLead <= 0f) return Vector3.zero;
+
+        Vector3 toBoss = -ToPlayerFlat();
+        if (toBoss.sqrMagnitude < 0.0001f) return Vector3.zero;
+        toBoss.Normalize();
+
+        Vector3 dir;
+        switch (bb.favouredDodge)
+        {
+            case DodgeDirection.Toward: dir = toBoss; break;
+            case DodgeDirection.Away: dir = -toBoss; break;
+            case DodgeDirection.Right: dir = Quaternion.Euler(0f, 90f, 0f) * toBoss; break;
+            case DodgeDirection.Left: dir = Quaternion.Euler(0f, -90f, 0f) * toBoss; break;
+            default: return Vector3.zero;
+        }
+        return dir * bb.dodgeLead;
+    }
+
     // -----------------helpers-------------------------------------
 
     void EnterPhase(AttackPhase phase)
@@ -250,6 +305,11 @@ public class BossBrain : MonoBehaviour
         transform.rotation = Quaternion.RotateTowards(transform.rotation, target, turnSpeed * Time.deltaTime);
     }
 
+    bool IsFacingPlayer()
+    {
+        return Vector3.Angle(transform.forward, ToPlayerFlat()) <= maxAttackAngle;
+    }
+
     void SetColour(Color c)
     {
         if (rend != null) rend.material.color = c;
@@ -269,5 +329,16 @@ public class BossBrain : MonoBehaviour
             GUI.Label(new Rect(x, y, 330f, 20f),
                 $"{marker} {s.attack.attackName}: score {s.score:0.00}  p {s.probability:P0}");
         }
+    }
+
+    void OnDrawGizmosSelected() //temp
+    {
+        AttackData a = bb != null && bb.currentAttack != null ? bb.currentAttack
+                     : (attacks != null && attacks.Length > 0 ? attacks[0] : null);
+        if (a == null) return;
+
+        Gizmos.color = bb != null && bb.currentAttack != null && bb.phase == AttackPhase.Active
+            ? Color.red : Color.yellow;
+        Gizmos.DrawWireSphere(transform.position + transform.forward * a.hitForwardOffset, a.hitRadius);
     }
 }

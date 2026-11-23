@@ -28,14 +28,24 @@ public class BossBlackboard
     public float phaseTimer;
     public bool bHitLanded;
 
+    public float trackTurnSpeed;
+    public DodgeDirection favouredDodge;
+    public float dodgeLead;
+
     public readonly List<AttackScore> scores = new List<AttackScore>(); //last decision
     public readonly Dictionary<AttackData, float> lastUsed = new Dictionary<AttackData, float>();
 
     public readonly Dictionary<AttackData, float> playerModelBonus = new Dictionary<AttackData, float>();
+    public readonly Dictionary<AttackData, float> trackingFor = new Dictionary<AttackData, float>();
 
     public float GetBonus(AttackData a)
     {
         return playerModelBonus.TryGetValue(a, out float b) ? b : 1f;
+    }
+
+    public float GetTracking (AttackData a)
+    {
+        return trackingFor.TryGetValue(a, out float t) ? t : 0f;
     }
 
     public float windup, active, recovery;

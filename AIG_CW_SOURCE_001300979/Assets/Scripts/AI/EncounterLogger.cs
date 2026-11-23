@@ -23,6 +23,8 @@ public class EncounterLogger : MonoBehaviour
     public IReadOnlyList<EncounterRecord> Records => records;
     public event Action<EncounterRecord> EncounterRecorded;
 
+    float startYaw; //temp
+
     struct DodgeEvent
     {
         public float time;
@@ -80,6 +82,8 @@ public class EncounterLogger : MonoBehaviour
             Begin(attack, windupExtra);
         else if (newPhase == AttackPhase.Active && current != null)
             activeStartTime = Time.time;
+        else if (newPhase == AttackPhase.Recovery && current != null) //temp
+            current.turned = Mathf.DeltaAngle(startYaw, boss.eulerAngles.y);
     }
 
     public void OnAttackFinished()
@@ -109,6 +113,8 @@ public class EncounterLogger : MonoBehaviour
 
         dodges.Clear();
         activeStartTime = float.NaN;
+
+        startYaw = boss.eulerAngles.y; //temp
     }
 
     void OnPlayerDodged(Vector3 dodgeDirection)
@@ -203,7 +209,7 @@ public class EncounterLogger : MonoBehaviour
 
         var sb = new StringBuilder();
         sb.AppendLine("index,time,attack,distance,angle,response,damageToPlayer,damageToBoss," +
-                      "dodged,dodgeDirection,dodgeOffset,attackedBeforeHit,counterAttacked,windupExtra");
+                      "dodged,dodgeDirection,dodgeOffset,attackedBeforeHit,counterAttacked,windupExtra,turned");
 
         foreach (EncounterRecord r in records)
         {
@@ -221,7 +227,8 @@ public class EncounterLogger : MonoBehaviour
                 float.IsNaN(r.dodgeOffset) ? "" : F(r.dodgeOffset),
                 r.attackedBeforeHit,
                 r.counterAttacked,
-                F(r.windupExtra)));
+                F(r.windupExtra),
+                F(r.turned)));
         }
 
         File.WriteAllText(file, sb.ToString());
@@ -279,5 +286,7 @@ public class EncounterRecord //boss attack and player response
     public float damageToPlayer;
     public float damageToBoss;       // damage the boss took until its recovery ended
     public float windupExtra;
+
+    public float turned; //temp
     
 }

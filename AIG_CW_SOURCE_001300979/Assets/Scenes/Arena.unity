@@ -916,13 +916,15 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::HabitInterpreter
   model: {fileID: 1453116701}
   boss: {fileID: 1832438614011006293}
-  player: {fileID: 0}
+  player: {fileID: 1926535648}
   adaptationEnabled: 1
   maxBonus: 1.5
   updateInterval: 0.25
   showDebug: 1
   delayMargin: 0.1
   maxWindupExtra: 0.4
+  maxTrackTurn: 180
+  maxDodgeLead: 2
 --- !u!1001 &5783275460576544997
 PrefabInstance:
   m_ObjectHideFlags: 0

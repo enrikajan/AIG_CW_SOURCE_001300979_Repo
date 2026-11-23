@@ -1,0 +1,33 @@
+index,time,attack,distance,angle,response,damageToPlayer,damageToBoss,dodged,dodgeDirection,dodgeOffset,attackedBeforeHit,counterAttacked,windupExtra
+0,2.207,Delayed Swing,2.995,0.000,Dodged,0.000,0.000,True,Left,-0.222,False,False,0.000
+1,4.413,Lunge,4.059,0.447,Dodged,0.000,0.000,True,Left,-0.095,False,False,0.000
+2,8.812,Delayed Swing,2.988,0.000,Dodged,0.000,0.000,True,Left,-0.632,False,False,0.000
+3,11.025,Lunge,4.939,0.000,Ignored,0.000,0.000,False,None,,False,False,0.000
+4,13.815,HeavySlam,2.994,0.000,Dodged,0.000,0.000,True,Left,-0.962,False,False,0.000
+5,17.026,Lunge,4.164,0.000,Dodged,0.000,0.000,True,Left,-0.502,False,False,0.000
+6,20.385,HeavySlam,2.995,0.000,Dodged,0.000,0.000,True,Left,-0.878,False,False,0.000
+7,23.293,Lunge,4.672,0.000,Dodged,0.000,0.000,True,Left,-0.019,False,False,0.000
+8,26.251,HeavySlam,2.993,0.000,Dodged,0.000,0.000,True,Left,-0.778,False,False,0.000
+9,29.349,HeavySlam,2.987,0.000,Dodged,0.000,0.000,True,Left,-0.706,False,False,0.000
+10,32.449,HeavySlam,2.998,0.000,Dodged,0.000,0.000,True,Left,-0.828,False,False,0.000
+11,35.351,Lunge,4.102,0.203,Dodged,0.000,0.000,True,Toward,-0.576,False,False,0.000
+12,38.889,HeavySlam,2.988,0.000,Dodged,0.000,0.000,True,Left,-0.897,False,False,0.000
+13,41.792,Lunge,4.104,0.028,Hit,20.000,0.000,True,Left,0.277,False,False,0.000
+14,44.726,Delayed Swing,2.991,0.000,Dodged,0.000,0.000,True,Left,-0.674,False,False,0.000
+15,47.507,HeavySlam,2.992,0.000,Dodged,0.000,0.000,True,Left,-0.649,False,False,0.000
+16,50.411,Lunge,5.302,33.933,Ignored,0.000,0.000,False,None,,False,False,0.000
+17,52.862,HeavySlam,2.341,10.562,Hit,30.000,0.000,False,None,,False,False,0.000
+18,55.762,Swing,1.676,0.000,Ignored,0.000,0.000,False,None,,False,False,0.000
+19,57.788,HeavySlam,2.983,0.020,Hit,30.000,0.000,False,None,,False,False,0.000
+20,60.859,Delayed Swing,2.999,0.000,Ignored,0.000,0.000,False,None,,False,False,0.000
+21,63.062,Lunge,4.538,23.008,Ignored,0.000,0.000,False,None,,False,False,0.000
+22,66.433,HeavySlam,2.993,0.000,Ignored,0.000,0.000,False,None,,False,False,0.000
+23,69.335,Lunge,5.200,14.391,Ignored,0.000,0.000,False,None,,False,False,0.000
+24,72.663,Delayed Swing,3.000,0.000,Ignored,0.000,0.000,False,None,,False,False,0.000
+25,75.610,HeavySlam,2.997,0.000,Ignored,0.000,0.000,False,None,,False,False,0.000
+26,78.753,HeavySlam,2.994,0.000,Ignored,0.000,0.000,False,None,,False,False,0.000
+27,81.782,Delayed Swing,2.991,0.000,Ignored,0.000,0.000,False,None,,False,False,0.000
+28,83.988,Swing,1.895,26.326,Ignored,0.000,0.000,False,None,,False,False,0.000
+29,85.895,HeavySlam,1.738,24.045,Ignored,0.000,0.000,False,None,,False,False,0.000
+30,88.800,Delayed Swing,2.409,59.081,Ignored,0.000,0.000,False,None,,False,False,0.000
+31,91.010,HeavySlam,1.980,-39.901,Hit,30.000,0.000,False,None,,False,False,0.000
