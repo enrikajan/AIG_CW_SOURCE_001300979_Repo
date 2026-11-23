@@ -723,8 +723,8 @@ MonoBehaviour:
   showDebug: 1
   bossTransform: {fileID: 1832438614011006292}
   playerTransform: {fileID: 1926535643}
-  nearMax: 2.5
-  midMax: 6
+  nearMax: 3
+  midMax: 4.3
   rangeHalfLife: 20
 --- !u!1 &1509273963 stripped
 GameObject:

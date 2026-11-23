@@ -17,7 +17,7 @@ MonoBehaviour:
   active: 0.45
   recovery: 1
   minRange: 4
-  triggerRange: 9
+  triggerRange: 6
   baseWeight: 1
   preferredRange: 6
   vsRollSpam: 0
