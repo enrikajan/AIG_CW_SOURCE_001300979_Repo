@@ -19,6 +19,9 @@ public class HabitInterpreter : MonoBehaviour
     public float maxTrackTurn = 180f;
     public float maxDodgeLead = 2f;
 
+    public float maxCooldownCut = 0.5f; //roll-spam halves gap between attacks
+    public float maxChaseBoost = 0.5f; //chases a kiter 50% faster
+
     public float RollSpam { get; private set; }
     public float SideBias { get; private set; }
     public float Kiter { get; private set; }
@@ -55,6 +58,8 @@ public class HabitInterpreter : MonoBehaviour
         bb.windupExtraFor.Clear();
         bb.trackingFor.Clear();
         bb.dodgeLead = 0f;
+        bb.cooldownScale = 1f;
+        bb.chaseSpeedScale = 1f;
         Delay = 0f;
         if (!adaptationEnabled) return;
 
@@ -64,6 +69,9 @@ public class HabitInterpreter : MonoBehaviour
             float counter = RollSpam * a.vsRollSpam + SideBias * a.vsSideBias + Kiter * a.vsKiter;
             bb.playerModelBonus[a] = 1f + maxBonus * Mathf.Clamp01(counter);
         }
+
+        bb.cooldownScale = 1f - maxCooldownCut * RollSpam;
+        bb.chaseSpeedScale = 1f + maxChaseBoost * Kiter;
 
         if (player == null) return;
 

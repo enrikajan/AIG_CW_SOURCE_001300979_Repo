@@ -170,6 +170,7 @@ public class BossBrain : MonoBehaviour
     {
         AttackData a = bb.currentAttack;
         bb.phaseTimer += Time.deltaTime;
+        bb.cooldownTimer = attackCooldown * bb.cooldownScale;
 
         switch (bb.phase)
         {
@@ -209,7 +210,7 @@ public class BossBrain : MonoBehaviour
         Vector3 toPlayer = ToPlayerFlat();
         if (toPlayer.magnitude <= stopDistance) return NodeState.Success;
 
-        transform.position += toPlayer.normalized * moveSpeed * Time.deltaTime;
+        transform.position += toPlayer.normalized * moveSpeed * bb.chaseSpeedScale * Time.deltaTime;
         return NodeState.Running;
     }
 

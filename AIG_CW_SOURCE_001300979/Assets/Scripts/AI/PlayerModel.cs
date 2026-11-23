@@ -15,8 +15,8 @@ public class PlayerModel : MonoBehaviour
     [Header("Range")]
     public Transform bossTransform;
     public Transform playerTransform;
-    public float nearMax = 2.5f;
-    public float midMax = 6f;
+    public float nearMax = 3f;
+    public float midMax = 4.5f;
     public float rangeHalfLife = 20f;
 
     public enum RangeBand { Near, Mid, Far }

@@ -32,6 +32,9 @@ public class BossBlackboard
     public DodgeDirection favouredDodge;
     public float dodgeLead;
 
+    public float cooldownScale = 1f;
+    public float chaseSpeedScale = 1f;
+
     public readonly List<AttackScore> scores = new List<AttackScore>(); //last decision
     public readonly Dictionary<AttackData, float> lastUsed = new Dictionary<AttackData, float>();
 
