@@ -35,6 +35,12 @@ public class BossBlackboard
     public float cooldownScale = 1f;
     public float chaseSpeedScale = 1f;
 
+    //DifficultyDirector 1 = normal
+    public float ddaCooldownScale = 1f;
+    public float ddaDamageScale = 1f;
+    public float ddaWindupScale = 1f;
+    public float adaptationBudget = 1f;
+
     public readonly List<AttackScore> scores = new List<AttackScore>(); //last decision
     public readonly Dictionary<AttackData, float> lastUsed = new Dictionary<AttackData, float>();
 

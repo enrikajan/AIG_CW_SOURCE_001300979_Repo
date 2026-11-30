@@ -63,6 +63,11 @@ public class HabitInterpreter : MonoBehaviour
         Delay = 0f;
         if (!adaptationEnabled) return;
 
+        float b = bb.adaptationBudget;
+        float rs = RollSpam * b;
+        float sb = SideBias * b;
+        float k = Kiter * b;
+
         foreach (AttackData a in boss.attacks)
         {
             if (a == null) continue;

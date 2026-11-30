@@ -1,0 +1,16 @@
+index,time,attack,distance,angle,response,damageToPlayer,damageToBoss,dodged,dodgeDirection,dodgeOffset,attackedBeforeHit,counterAttacked,windupExtra,turned
+0,68.568,HeavySlam,2.998,0.000,Hit,30.000,0.000,True,Left,0.204,False,True,0.000,0.000
+1,71.976,Jab,1.728,0.000,Ignored,0.000,0.000,False,None,,False,False,0.005,6.513
+2,73.733,Swing,1.440,0.000,Ignored,0.000,10.000,False,None,,False,True,0.000,17.300
+3,76.140,Jab,1.731,0.000,Ignored,0.000,0.000,False,None,,False,False,0.007,6.455
+4,77.895,Delayed Swing,1.847,0.000,Ignored,0.000,0.000,False,None,,False,False,0.021,0.000
+5,80.625,Swing,1.498,0.000,Ignored,0.000,0.000,False,None,,False,False,0.000,-14.150
+6,83.034,Lunge,5.446,0.000,Ignored,0.000,0.000,False,None,,False,False,0.000,0.000
+7,85.990,Swing,1.641,0.000,Hit,15.000,0.000,False,None,,False,True,0.000,17.246
+8,88.397,Swing,1.095,0.028,Ignored,0.000,0.000,False,None,,False,False,0.000,17.258
+9,90.803,Lunge,4.861,0.000,Hit,20.000,10.000,False,None,,True,False,0.000,0.000
+10,93.758,Delayed Swing,1.078,0.000,Ignored,0.000,10.000,False,None,,False,False,0.014,0.000
+11,96.805,Lunge,5.771,0.000,Ignored,0.000,0.000,False,None,,False,False,0.000,0.000
+12,100.084,Delayed Swing,2.982,0.000,Ignored,0.000,10.000,False,None,,True,False,0.012,0.000
+13,103.440,Lunge,4.005,0.028,Ignored,0.000,0.000,False,None,,False,True,0.000,0.000
+14,106.396,HeavySlam,1.505,-0.020,Dodged,0.000,0.000,True,Toward,-0.037,False,False,0.004,25.945

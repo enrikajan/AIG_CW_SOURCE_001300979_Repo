@@ -1,6 +1,8 @@
 using UnityEngine;
 using System.Collections.Generic;
 
+public enum BossState { Normal, Enraged, Dead }
+
 public class BossBrain : MonoBehaviour
 {
     [Header("References")]
@@ -25,6 +27,19 @@ public class BossBrain : MonoBehaviour
 
     [Header("Hit detection")]
     public LayerMask hitMask = ~0;
+
+    [Header("FSM")]
+    [Range(0f, 1f)] public float enrageAtHealth = 0.4f;   // enrage below 40% health
+    public float enrageCooldownScale = 0.6f;              // 40% shorter gaps between attacks
+    public float enrageWindupScale = 0.85f;               // 15% less time to react
+    public float enrageMoveScale = 1.3f;                  // 30% faster chase
+    public Color enragedIdleColour = new Color(1f, 0.5f, 0.5f);
+    public Color deadColour = Color.black;
+
+    public BossState State { get; private set; } = BossState.Normal;
+
+    bool Enraged => State == BossState.Enraged;
+    Color IdleColour => Enraged ? enragedIdleColour : idleColour;
 
     [Header("Debug")]
     public Color idleColour = Color.white;
@@ -53,8 +68,21 @@ public class BossBrain : MonoBehaviour
         SetColour(idleColour);
     }
 
+    void OnEnable()
+    {
+        if (ownHealth == null) ownHealth = GetComponent<Health>();
+        if (ownHealth != null) { ownHealth.Damaged += OnDamaged; ownHealth.Died += OnDied; }
+    }
+
+    void OnDisable()
+    {
+        if (ownHealth != null) { ownHealth.Damaged -= OnDamaged; ownHealth.Died -= OnDied; }
+    }
+
     void Update()
     {
+        if (State == BossState.Dead) return;
+
         if (player == null || attacks == null || attacks.Length == 0) return;
 
         bb.cooldownTimer -= Time.deltaTime;
@@ -109,7 +137,7 @@ public class BossBrain : MonoBehaviour
         bb.lastUsed[chosen] = Time.time;
         bb.bHitLanded = false;
         bb.windupExtra = bb.GetWindupExtra(chosen);
-        bb.windup = chosen.windup + bb.windupExtra;
+        bb.windup = chosen.windup * bb.ddaWindupScale * (Enraged ? enrageWindupScale : 1f) + bb.windupExtra;
         bb.active = chosen.active;
         bb.recovery = chosen.recovery;
         bb.trackTurnSpeed = bb.GetTracking(chosen);
@@ -170,7 +198,7 @@ public class BossBrain : MonoBehaviour
     {
         AttackData a = bb.currentAttack;
         bb.phaseTimer += Time.deltaTime;
-        bb.cooldownTimer = attackCooldown * bb.cooldownScale;
+        bb.cooldownTimer = attackCooldown * bb.cooldownScale * bb.ddaCooldownScale * (Enraged ? enrageCooldownScale : 1f);
 
         switch (bb.phase)
         {
@@ -261,6 +289,40 @@ public class BossBrain : MonoBehaviour
         return dir * bb.dodgeLead;
     }
 
+    // ------------FSM------------------
+
+    void OnDamaged(float amount, float remaining)
+    {
+        if (State == BossState.Normal && remaining <= ownHealth.maxHealth * enrageAtHealth)
+            ChangeState(BossState.Enraged);
+    }
+
+    void OnDied() => ChangeState(BossState.Dead);
+
+    void ChangeState(BossState next)
+    {
+        if (State == next) return;
+        State = next;
+        Debug.Log($"[{Time.time:0.00}] Boss | state -> {next}");
+
+        switch (next)
+        {
+            case BossState.Enraged:
+                if (bb.currentAttack == null) SetColour(IdleColour);
+                break;
+
+            case BossState.Dead:
+                if (bb.currentAttack != null)
+                {
+                    bb.currentAttack = null;
+                    if (logger != null) logger.OnAttackFinished();
+                }
+                SetColour(deadColour);
+                break;
+        }
+    }
+
+
     // -----------------helpers-------------------------------------
 
     void EnterPhase(AttackPhase phase)
@@ -287,7 +349,7 @@ public class BossBrain : MonoBehaviour
             Health h = c.GetComponentInParent<Health>();
             if (h == null || h == ownHealth) continue;
 
-            if (h.TakeDamage(a.damage)) return true;
+            if (h.TakeDamage(a.damage * bb.ddaDamageScale)) return true;
         }
         return false;
     }
@@ -322,7 +384,7 @@ public class BossBrain : MonoBehaviour
 
         float x = Screen.width - 340f;
         float y = 10f;
-        GUI.Label(new Rect(x, y, 330f, 20f), "Boss attack scores (last decision)");
+        GUI.Label(new Rect(x, y, 330f, 20f), $"Boss: {State}");
         foreach (AttackScore s in bb.scores)
         {
             y += 20f;

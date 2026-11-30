@@ -96,6 +96,7 @@ public class EncounterLogger : MonoBehaviour
 
     void Begin(AttackData attack, float windupExtra)
     {
+
         Finalise();   // closes the previous one if it never finished
 
         Vector3 toPlayer = player.position - boss.position;
@@ -108,7 +109,9 @@ public class EncounterLogger : MonoBehaviour
             attackName = attack.attackName,
             distance = toPlayer.magnitude,
             angle = Vector3.SignedAngle(boss.forward, toPlayer, Vector3.up),
-            windupExtra = windupExtra
+            windupExtra = windupExtra,
+            bossState = boss.GetComponent<BossBrain>().State.ToString(),
+            bossHealthAtStart = bossHealth != null ? bossHealth.currentHealth : 0f,
         };
 
         dodges.Clear();
@@ -209,7 +212,8 @@ public class EncounterLogger : MonoBehaviour
 
         var sb = new StringBuilder();
         sb.AppendLine("index,time,attack,distance,angle,response,damageToPlayer,damageToBoss," +
-                      "dodged,dodgeDirection,dodgeOffset,attackedBeforeHit,counterAttacked,windupExtra,turned");
+                      "dodged,dodgeDirection,dodgeOffset,attackedBeforeHit,counterAttacked,windupExtra," +
+                      "turned,bossState,bossHealthAtStart");
 
         foreach (EncounterRecord r in records)
         {
@@ -228,7 +232,9 @@ public class EncounterLogger : MonoBehaviour
                 r.attackedBeforeHit,
                 r.counterAttacked,
                 F(r.windupExtra),
-                F(r.turned)));
+                F(r.turned),
+                r.bossState,
+                F(r.bossHealthAtStart)));
         }
 
         File.WriteAllText(file, sb.ToString());
@@ -288,5 +294,8 @@ public class EncounterRecord //boss attack and player response
     public float windupExtra;
 
     public float turned; //temp
+
+    public string bossState;
+    public float bossHealthAtStart;
     
 }
