@@ -876,6 +876,7 @@ GameObject:
   - component: {fileID: 1453116700}
   - component: {fileID: 1453116701}
   - component: {fileID: 1453116702}
+  - component: {fileID: 1453116703}
   m_Layer: 0
   m_Name: Managers
   m_TagString: Untagged
@@ -930,9 +931,9 @@ MonoBehaviour:
   playerAttack: {fileID: 1926535653}
   playerHealth: {fileID: 1926535647}
   bossHealth: {fileID: 1964602098}
-  sessionLabel: test
+  sessionLabel: kite_on_3
   writeCsv: 1
-  logPhases: 1
+  logPhases: 0
 --- !u!114 &1453116701
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -977,6 +978,30 @@ MonoBehaviour:
   streakForMaxFrustration: 3
   deathsForMaxFrustration: 3
   showDebug: 1
+--- !u!114 &1453116703
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1453116697}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 56729978c6c78d54296f687ff7a8d455, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::EvaluationRunner
+  bot: {fileID: 1926535658}
+  interpreter: {fileID: 1832438614011006297}
+  dda: {fileID: 1832438614011006301}
+  logger: {fileID: 1453116700}
+  playerHealth: {fileID: 1926535647}
+  bossHealth: {fileID: 1964602098}
+  runBatch: 1
+  styles: 000000000100000002000000
+  runsPerSetting: 3
+  timeLimit: 90
+  gameSpeed: 2
+  ddaEnabled: 0
 --- !u!1 &1509273963 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 3884527034228598663, guid: abfe375abf168604784348c1d8b30049, type: 3}
@@ -1300,7 +1325,7 @@ MonoBehaviour:
   controller: {fileID: 1926535648}
   attack: {fileID: 1926535653}
   botEnabled: 1
-  style: 0
+  style: 1
   attackReach: 2.5
   rollSpamRange: 2
   dodgeLead: 0.1

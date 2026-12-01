@@ -1,0 +1,3 @@
+index,time,attack,distance,angle,response,damageToPlayer,damageToBoss,dodged,dodgeDirection,dodgeOffset,attackedBeforeHit,counterAttacked,windupExtra,turned,bossState,bossHealthAtStart
+0,889.058,Delayed Swing,2.993,-0.020,Hit,15.000,0.000,False,None,,False,False,0.000,0.000,Normal,400.000
+1,891.760,Swing,1.433,0.000,Hit,15.000,0.000,False,None,,False,False,0.000,0.000,Normal,400.000
