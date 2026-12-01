@@ -2,6 +2,7 @@ using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.SceneManagement;
 
+// Win/lose flow: on a death it stops the fight and shows the result; R restarts the scene.
 public class GameFlow : MonoBehaviour
 {
     [Header("References")]

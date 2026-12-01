@@ -1,5 +1,7 @@
 using UnityEngine;
 
+// Measures how well the fight is going for the player
+// All counts fade over time (halfLife), so the values follow how the player is doing now
 public class FightStats : MonoBehaviour
 {
     [Header("References")]
@@ -16,7 +18,7 @@ public class FightStats : MonoBehaviour
     public int deathsForMaxFrustration = 3;
     public bool showDebug = true;
 
-    static int deaths; //static survives reload
+    static int deaths;
     public static int Deaths => deaths;
 
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
@@ -83,15 +85,16 @@ public class FightStats : MonoBehaviour
         float pace = Mathf.Clamp01(PacePerMin / fastPacePerMin);
         float raw = (HitRate + AvoidRate + notHurt + pace) / 4f;
 
-        float confidence = faced / (faced + 4f);         // stay near 0.5 so the boss doesnt overreact early
+        float confidence = faced / (faced + 4f);
         Skill = Mathf.Lerp(0.5f, raw, confidence);
     }
 
+    // weighted mix: hit streak 40%, low health 40%, deaths 20%
     void UpdateFrustration()
     {
         float streak = Mathf.Clamp01((float)hitStreak / streakForMaxFrustration);
         float health = playerHealth != null ? playerHealth.currentHealth / playerHealth.maxHealth : 1f;
-        float lowHealth = Mathf.Clamp01((0.5f - health) / 0.5f);   // only counts below half health
+        float lowHealth = Mathf.Clamp01((0.5f - health) / 0.5f);
         float deathPart = Mathf.Clamp01((float)deaths / deathsForMaxFrustration);
 
         Frustration = Mathf.Clamp01(0.4f * streak + 0.4f * lowHealth + 0.2f * deathPart);

@@ -1,5 +1,6 @@
 using UnityEngine;
 
+// TESTING TOOL
 public enum BotStyle { RollSpammer, Kiter, ButtonMasher }
 
 [DefaultExecutionOrder(-50)]   // decide before PlayerController and PlayerAttack read the input
@@ -116,7 +117,6 @@ public class PlayerBot : MonoBehaviour
 
     void Dodge(Vector3 worldDir)
     {
-        Debug.Log($"[Bot] dodge requested, CanDodge {controller.CanDodge}");
         controller.botMove = worldDir;   // the dodge goes in the move direction
         controller.BotDodge();
         dodgedThisAttack = true;

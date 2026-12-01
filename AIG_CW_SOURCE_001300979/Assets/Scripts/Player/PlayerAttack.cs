@@ -2,6 +2,8 @@ using System;
 using System.Collections;
 using UnityEngine;
 using UnityEngine.InputSystem;
+// The player's attack: windup, active (hit check), recovery, using an AttackData asset.
+// Raises events so the EncounterLogger and FightStats can record attacks.
 public class PlayerAttack : MonoBehaviour
 {
     [Header("Input")]
@@ -11,7 +13,7 @@ public class PlayerAttack : MonoBehaviour
     public AttackData attack;
     public LayerMask hitMask = ~0;
 
-    //bot
+    //bot input (set by PlayerBot)
     [HideInInspector] public bool botControlled;
     [HideInInspector] public Transform botFaceTarget;
     bool botAttackRequested;
@@ -47,6 +49,7 @@ public class PlayerAttack : MonoBehaviour
     IEnumerator PerformAttack()
     {
         bIsAttacking = true;
+        // a person attacks where the camera looks; the bot attacks towards the boss
         if (botControlled && botFaceTarget != null) FaceTarget(); else FaceCamera();
         AttackStarted?.Invoke();
 

@@ -1,6 +1,9 @@
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
+// TESTING TOOL, not part of the game: runs the whole evaluation automatically
+// Runs for each bot style
+// labels each CVS and also toggles adaptation on and off
 [DefaultExecutionOrder(100)]
 public class EvaluationRunner : MonoBehaviour
 {
@@ -20,7 +23,6 @@ public class EvaluationRunner : MonoBehaviour
     public float gameSpeed = 2f;
     public bool ddaEnabled = false;
 
-    // static, so the count survives each scene reload
     static int runIndex;
     static bool finished;
 
@@ -45,6 +47,7 @@ public class EvaluationRunner : MonoBehaviour
             return;
         }
 
+        // each play style does its ON runs, then its OFF runs
         int perStyle = 2 * runsPerSetting;
         BotStyle style = styles[runIndex / perStyle];
         bool adaptOn = runIndex % perStyle < runsPerSetting;
@@ -85,6 +88,7 @@ public class EvaluationRunner : MonoBehaviour
         Invoke(nameof(Reload), 1f);
     }
 
+    // reloading destroys the logger, which writes this run's CSV
     void Reload() => SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
 
     void OnGUI()

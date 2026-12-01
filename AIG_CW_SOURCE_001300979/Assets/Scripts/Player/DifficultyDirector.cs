@@ -1,5 +1,9 @@
 using UnityEngine;
 
+//(DDA
+// Reads skill and frustration from FightStats and works out one difficulty value
+// scales the boss's cooldown, damage and windup
+// HabitInterpreter decides HOW to counter; this decides HOW HARD.
 public class DifficultyDirector : MonoBehaviour
 {
     [Header("References")]
@@ -7,7 +11,7 @@ public class DifficultyDirector : MonoBehaviour
     public BossBrain boss;
 
     [Header("DDA")]
-    public bool ddaEnabled = true;
+    public bool ddaEnabled = true;            // off = no difficulty changes (used for the evaluation)
     public float maxCooldownChange = 0.3f;    // +% time between attacks
     public float maxDamageChange = 0.25f;     // +% damage
     public float maxWindupChange = 0.15f;     // +% windup (reaction time)
@@ -17,8 +21,8 @@ public class DifficultyDirector : MonoBehaviour
     [Range(0f, 1f)] public float minBudget = 0.3f;   // at full frustration, only 30% of the habit counters remain
     public bool showDebug = true;
 
-    public float Difficulty { get; private set; }
-    public float Target { get; private set; }
+    public float Difficulty { get; private set; }   // current value, drifts slowly towards Target
+    public float Target { get; private set; }       // where difficulty is heading right now
 
     void Update()
     {
@@ -41,6 +45,7 @@ public class DifficultyDirector : MonoBehaviour
         bb.ddaDamageScale = 1f + maxDamageChange * Difficulty;   // harder = more damage
         bb.ddaWindupScale = 1f - maxWindupChange * Difficulty;   // harder = less time to react
 
+        // reacts straight away (no drift), so a frustrated player gets relief at once
         bb.adaptationBudget = 1f - (1f - minBudget) * stats.Frustration;
     }
 

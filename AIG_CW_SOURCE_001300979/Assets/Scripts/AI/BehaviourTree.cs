@@ -1,6 +1,9 @@
 using UnityEngine;
 using System;
 
+// Behaviour tree
+// Each node returns Success, Failure or Running
+
 public enum NodeState
 {
     Success,
@@ -68,6 +71,7 @@ public class Sequence : Node
     }
 }
 
+// checks if cooldown is ready
 public class ConditionNode: Node
 {
     readonly Func<bool> check;
@@ -83,6 +87,7 @@ public class ConditionNode: Node
     }
 }
 
+// action = does something
 public class ActionNode : Node
 {
     readonly Func<NodeState> action;

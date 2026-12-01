@@ -17,6 +17,7 @@ public class PauseMenu : MonoBehaviour
     void Start()
     {
         IsPaused = false;
+        Time.timeScale = 1f;
         if (pauseMenu != null) pauseMenu.SetActive(false);
     }
 
@@ -34,6 +35,7 @@ public class PauseMenu : MonoBehaviour
         savedTimeScale = Time.timeScale;
         Time.timeScale = 0f;
 
+        // remember what was on, so a dead player's controls stay off after resuming
         wasEnabled = new bool[pauseThese.Length];
         for (int i = 0; i < pauseThese.Length; i++)
         {

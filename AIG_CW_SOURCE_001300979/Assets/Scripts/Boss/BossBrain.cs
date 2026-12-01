@@ -1,6 +1,7 @@
 using UnityEngine;
 using System.Collections.Generic;
 
+// FSM
 public enum BossState { Normal, Enraged, Dead }
 
 public class BossBrain : MonoBehaviour
@@ -15,13 +16,13 @@ public class BossBrain : MonoBehaviour
     public float stopDistance = 1.5f;
 
     [Header("Behaviour")]
-    public float attackCooldown = 0.3f;
-    public float openingDelay = 2f;
-    public float maxAttackAngle = 20f;
+    public float attackCooldown = 0.3f;   // pause between attacks
+    public float openingDelay = 2f;       // time before the first attack
+    public float maxAttackAngle = 20f;    // only start an attack when roughly facing the player
 
     [Header("Utility Scoring")]
-    public float temperature = 0.3f;
-    public float varietyWindow = 6f;
+    public float temperature = 0.3f;      // softmax: low = always pick the best score, high = more random
+    public float varietyWindow = 6f;      // seconds until a used attack is attractive again
     [Range(0f, 1f)] public float minVariety = 0.2f;
     public bool bShowDebug = true;
 
@@ -87,12 +88,17 @@ public class BossBrain : MonoBehaviour
 
         bb.cooldownTimer -= Time.deltaTime;
 
+        // turn to face the player when free
         if (bb.currentAttack == null) FaceDirection(ToPlayerFlat(), turnSpeed);
         else if (bb.trackTurnSpeed > 0f && bb.phase != AttackPhase.Recovery) TrackDuringAttack();
 
         root.Tick();
     }
 
+    // Behaviour tree.
+    //   1. Continue attack: an attack is in progress
+    //   2. Start attack: cooldown is ready and the boss faces the player, so choose and attack
+    //   3. Chase player
     Node BuildTree()
     {
         return new Selector("Root",
@@ -111,6 +117,8 @@ public class BossBrain : MonoBehaviour
 
     // ----------------attacks------------------
 
+    // Scores every attack that is in range and off its own cooldown, turns the scores into
+    // probabilities (softmax) and picks one
     NodeState ChooseAttack()
     {
         float dist = ToPlayerFlat().magnitude;
@@ -136,21 +144,21 @@ public class BossBrain : MonoBehaviour
         bb.currentAttack = chosen;
         bb.lastUsed[chosen] = Time.time;
         bb.bHitLanded = false;
-        bb.windupExtra = bb.GetWindupExtra(chosen);
+
+        bb.windupExtra = bb.GetWindupExtra(chosen);   // extra hold against a roll-spammer (0 if none)
         bb.windup = chosen.windup * bb.ddaWindupScale * (Enraged ? enrageWindupScale : 1f) + bb.windupExtra;
         bb.active = chosen.active;
         bb.recovery = chosen.recovery;
+
+        // an attack only re-aims on its own when it has been delayed to catch a roll-spammer
         float ownTracking = bb.windupExtra > 0f ? chosen.baseTracking : 0f;
         bb.trackTurnSpeed = ownTracking + bb.GetTracking(chosen);
 
         EnterPhase(AttackPhase.Windup);
-
-        Debug.Log($"[Track] {chosen.attackName} turn {bb.trackTurnSpeed:0}°/s lead {bb.dodgeLead:0.0}m favours {bb.favouredDodge}");
-
         return NodeState.Success;
-
     }
 
+    // Utility score
     float ScoreAttack (AttackData a , float dist)
     {
         //how close is the player
@@ -168,6 +176,7 @@ public class BossBrain : MonoBehaviour
 
     }
 
+    // Softmax
     void AssignProbabilities(List<AttackScore> list)
     {
         float max = float.MinValue;
@@ -195,11 +204,11 @@ public class BossBrain : MonoBehaviour
         return list[list.Count - 1];   // guards against rounding error
     }
 
+    // Runs the current attack through its three phases
     NodeState RunAttack()
     {
         AttackData a = bb.currentAttack;
         bb.phaseTimer += Time.deltaTime;
-        bb.cooldownTimer = attackCooldown * bb.cooldownScale * bb.ddaCooldownScale * (Enraged ? enrageCooldownScale : 1f);
 
         switch (bb.phase)
         {
@@ -223,9 +232,9 @@ public class BossBrain : MonoBehaviour
                 if (bb.phaseTimer >= bb.recovery)
                 {
                     if (logger != null) logger.OnAttackFinished();
-                    SetColour(idleColour);
+                    SetColour(IdleColour);
                     bb.currentAttack = null;
-                    bb.cooldownTimer = attackCooldown;
+                    bb.cooldownTimer = NextCooldown();
                     return NodeState.Success;
                 }
                 break;
@@ -234,12 +243,20 @@ public class BossBrain : MonoBehaviour
         return NodeState.Running;
     }
 
+    // Gap between attacks
+    float NextCooldown()
+    {
+        return attackCooldown * bb.cooldownScale * bb.ddaCooldownScale * (Enraged ? enrageCooldownScale : 1f);
+    }
+
+    // Walks towards the player; faster against a kiter (chaseSpeedScale) and when enraged.
     NodeState ChasePlayer()
     {
         Vector3 toPlayer = ToPlayerFlat();
         if (toPlayer.magnitude <= stopDistance) return NodeState.Success;
 
-        transform.position += toPlayer.normalized * moveSpeed * bb.chaseSpeedScale * Time.deltaTime;
+        float speed = moveSpeed * bb.chaseSpeedScale * (Enraged ? enrageMoveScale : 1f);
+        transform.position += toPlayer.normalized * speed * Time.deltaTime;
         return NodeState.Running;
     }
 
@@ -250,14 +267,9 @@ public class BossBrain : MonoBehaviour
         transform.rotation = Quaternion.RotateTowards(transform.rotation, target, speed * Time.deltaTime);
     }
 
-    /*void TrackDuringAttack()
-    {
-        Vector3 aim = ToPlayerFlat();
-        if (bb.phase == AttackPhase.Windup) aim += DodgeLeadOffset();
-        FaceDirection(aim, bb.trackTurnSpeed);
-    }*/
-
-    void TrackDuringAttack() //temporary to see where enemy is facing easier
+    // Tracking: turns the boss during an attack. During the windup it aims ahead, towards the
+    // side the player usually dodges to
+    void TrackDuringAttack()
     {
         Vector3 toPlayer = ToPlayerFlat();
         Vector3 lead = bb.phase == AttackPhase.Windup ? DodgeLeadOffset() : Vector3.zero;
@@ -270,6 +282,7 @@ public class BossBrain : MonoBehaviour
         Debug.DrawLine(eye + toPlayer, eye + aim, Color.cyan);
     }
 
+    // Offset towards the player's favoured dodge side.
     Vector3 DodgeLeadOffset()
     {
         if (bb.dodgeLead <= 0f) return Vector3.zero;
@@ -291,6 +304,8 @@ public class BossBrain : MonoBehaviour
     }
 
     // ------------FSM------------------
+    // Normal -> Enraged when health drops below enrageAtHealth (one way, never goes back).
+    // Any state -> Dead when health reaches 0.
 
     void OnDamaged(float amount, float remaining)
     {
@@ -309,6 +324,7 @@ public class BossBrain : MonoBehaviour
         switch (next)
         {
             case BossState.Enraged:
+                // the enraged colour shows after the current attack, if one is running
                 if (bb.currentAttack == null) SetColour(IdleColour);
                 break;
 
@@ -362,13 +378,6 @@ public class BossBrain : MonoBehaviour
         return d;
     }
 
-    void FaceDirection(Vector3 dir)
-    {
-        if (dir.sqrMagnitude < 0.0001f) return;
-        Quaternion target = Quaternion.LookRotation(dir, Vector3.up);
-        transform.rotation = Quaternion.RotateTowards(transform.rotation, target, turnSpeed * Time.deltaTime);
-    }
-
     bool IsFacingPlayer()
     {
         return Vector3.Angle(transform.forward, ToPlayerFlat()) <= maxAttackAngle;
@@ -396,7 +405,7 @@ public class BossBrain : MonoBehaviour
         }
     }
 
-    void OnDrawGizmosSelected() //temp
+    void OnDrawGizmosSelected()
     {
         AttackData a = bb != null && bb.currentAttack != null ? bb.currentAttack
                      : (attacks != null && attacks.Length > 0 ? attacks[0] : null);

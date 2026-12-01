@@ -16,14 +16,14 @@ public class EncounterLogger : MonoBehaviour
     public Health bossHealth;
 
     [Header("Output")]
-    public string sessionLabel = "test";
+    public string sessionLabel = "test";   // file name
     public bool writeCsv = true;
-    public bool logPhases = true;
+    public bool logPhases = true;          // print every phase?
 
     public IReadOnlyList<EncounterRecord> Records => records;
     public event Action<EncounterRecord> EncounterRecorded;
 
-    float startYaw; //temp
+    float startYaw;
 
     struct DodgeEvent
     {
@@ -82,7 +82,7 @@ public class EncounterLogger : MonoBehaviour
             Begin(attack, windupExtra);
         else if (newPhase == AttackPhase.Active && current != null)
             activeStartTime = Time.time;
-        else if (newPhase == AttackPhase.Recovery && current != null) //temp
+        else if (newPhase == AttackPhase.Recovery && current != null)
             current.turned = Mathf.DeltaAngle(startYaw, boss.eulerAngles.y);
     }
 
@@ -117,7 +117,7 @@ public class EncounterLogger : MonoBehaviour
         dodges.Clear();
         activeStartTime = float.NaN;
 
-        startYaw = boss.eulerAngles.y; //temp
+        startYaw = boss.eulerAngles.y;
     }
 
     void OnPlayerDodged(Vector3 dodgeDirection)
@@ -184,6 +184,7 @@ public class EncounterLogger : MonoBehaviour
                   $"counter {r.counterAttacked}");
     }
 
+    // dodge direction relative to the boss
     static DodgeDirection Classify(Vector3 dodgeDir, Vector3 toBoss)
     {
         dodgeDir.y = 0f;
@@ -201,6 +202,7 @@ public class EncounterLogger : MonoBehaviour
 
     // ----------------output---------------------------------
 
+    // 1 CSV per play session
     void WriteCsv()
     {
         if (!writeCsv) return;
@@ -291,11 +293,10 @@ public class EncounterRecord //boss attack and player response
     // outcome
     public float damageToPlayer;
     public float damageToBoss;       // damage the boss took until its recovery ended
-    public float windupExtra;
+    public float windupExtra;        // seconds the boss added to the windup (adaptive delay)
+    public float turned;             // degrees the boss turned during windup + active (+ = to its right)
 
-    public float turned; //temp
-
-    public string bossState;
+    public string bossState;         // Normal or Enraged when the attack started
     public float bossHealthAtStart;
     
 }

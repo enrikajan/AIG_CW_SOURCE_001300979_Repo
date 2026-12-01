@@ -10,7 +10,7 @@ public class PlayerController : MonoBehaviour
     [Header("Input")]
     public InputActionAsset inputAction;
 
-    //bot
+    //bot input set by PlayerBot
     [HideInInspector] public bool botControlled;
     [HideInInspector] public Vector3 botMove;
     bool botDodgeRequested;
@@ -32,7 +32,7 @@ public class PlayerController : MonoBehaviour
     //dodge
     public float dodgeSpeed = 14f;
     public float dodgeDuration = 0.35f;
-    public float invincibleDuration = 0.2f;
+    public float invincibleDuration = 0.2f;   // i-frames at the start of a dodge
     public float dodgeCooldown = 0.4f;
     Vector3 dodgeDirection;
     float dodgeTimer;
@@ -58,7 +58,6 @@ public class PlayerController : MonoBehaviour
     }
 
     void OnEnable() => inputAction.FindActionMap("Player").Enable();
-    void OnDisable() => inputAction.FindActionMap("Player").Disable();
 
     void Update()
     {
@@ -75,12 +74,13 @@ public class PlayerController : MonoBehaviour
         }
         else
         {
-            moveDir = CameraRelative(moveAction.ReadValue<Vector2>());
+            moveDir = CameraRelative(moveAction.ReadValue<Vector2>());   // WASD relative to where the camera looks
             dodgePressed = dodgeAction.WasPressedThisFrame();
             jumpPressed = jumpAction.WasPressedThisFrame();
         }
         botDodgeRequested = false;
 
+        // a dodge can't start during another dodge or its cooldown
         if (!bIsDodging && cooldownTimer <= 0f && dodgePressed)
             StartDodge(moveDir);
 
@@ -130,7 +130,7 @@ public class PlayerController : MonoBehaviour
 
         bIsDodging = true;
         dodgeTimer = 0f;
-        Dodged?.Invoke(dodgeDirection);
+        Dodged?.Invoke(dodgeDirection);   // the EncounterLogger records the dodge
     }
 
     Vector3 CameraRelative(Vector2 input)

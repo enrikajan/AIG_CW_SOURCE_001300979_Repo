@@ -1,13 +1,17 @@
 using UnityEngine;
 
+// measured habits.
+// the model follows changes in how the player plays,
+
 public class PlayerModel : MonoBehaviour
 {
     public EncounterLogger logger;
-    [Range(0.5f, 0.99f)] public float memory = 0.95f;
-    public float samplesForHalfConfidence = 4f;
-    public float maxTimingSpread = 0.3f;
+    [Range(0.5f, 0.99f)] public float memory = 0.95f;   // weight kept by old samples each new encounter
+    public float samplesForHalfConfidence = 4f;          // samples needed for a confidence of 0.5
+    public float maxTimingSpread = 0.3f;                 // timing spread (s) that counts as "not consistent at all"
     public bool showDebug = true;
 
+    // faded sample counts and sums
     float encounterW, dodgeW;                  // dodge rate
     float timingW, timingSum, timingSumSq;     // dodge timing
     readonly float[] dirW = new float[5];      // dodge direction
@@ -15,16 +19,19 @@ public class PlayerModel : MonoBehaviour
     [Header("Range")]
     public Transform bossTransform;
     public Transform playerTransform;
-    public float nearMax = 3f;
-    public float midMax = 4.5f;
-    public float rangeHalfLife = 20f;
+    public float nearMax = 3f;           // within the boss's melee reach
+    public float midMax = 4.5f;          // beyond this counts as far
+    public float rangeHalfLife = 20f;    // seconds for old range time to count half
 
     public enum RangeBand { Near, Mid, Far }
     readonly float[] rangeW = new float[3];
 
+    // share of boss attacks the player dodged
     public float DodgeRate => encounterW > 0f ? dodgeW / encounterW : 0f;
+    // average dodge time relative to the normal hit frame (negative = early)
     public float TimingMean => timingW > 0f ? timingSum / timingW : 0f;
 
+    // 1 = always dodges at the same moment (an exploitable rhythm), 0 = varied timing
     public float TimingConsistency
     {
         get
@@ -35,6 +42,7 @@ public class PlayerModel : MonoBehaviour
         }
     }
 
+    // the side the player dodges to most
     public DodgeDirection FavouredDirection
     {
         get
@@ -47,6 +55,7 @@ public class PlayerModel : MonoBehaviour
         }
     }
 
+    // 0 = dodges evenly to all sides, 1 = always the same side
     public float DirectionBias
     {
         get
@@ -59,8 +68,9 @@ public class PlayerModel : MonoBehaviour
         }
     }
 
-    public float Confidence => encounterW / (encounterW + samplesForHalfConfidence);
-    public float TimingConfidence => encounterW / (encounterW + samplesForHalfConfidence);
+    public float Confidence => encounterW / (encounterW + samplesForHalfConfidence);        // all attacks
+    public float TimingConfidence => timingW / (timingW + samplesForHalfConfidence);        // timed dodges only
+    // dodges with a direction only
     public float DirectionConfidence
     {
         get
@@ -80,6 +90,7 @@ public class PlayerModel : MonoBehaviour
 
     void OnEncounter(EncounterRecord r)
     {
+        // fade the old samples, then add the new one
         encounterW = encounterW * memory + 1f;
         dodgeW = dodgeW * memory + (r.dodged ? 1f : 0f);
         if (!r.dodged) return;
@@ -96,6 +107,7 @@ public class PlayerModel : MonoBehaviour
         if (r.dodgeDirection != DodgeDirection.None) dirW[(int)r.dodgeDirection] += 1f;
     }
 
+    // share of recent time spent in a range band (near / mid / far)
     public float RangeShare(RangeBand b)
     {
         float total = rangeW[0] + rangeW[1] + rangeW[2];
@@ -121,6 +133,7 @@ public class PlayerModel : MonoBehaviour
         }
     }
 
+    // Range habit measured continuously 
     void Update()
     {
         if (bossTransform == null || playerTransform == null) return;
