@@ -63,6 +63,7 @@ public class GameFlow : MonoBehaviour
 
     void OnGUI()
     {
+        GUI.contentColor = Color.black;
         if (!ended) return;
 
         var style = new GUIStyle(GUI.skin.label)

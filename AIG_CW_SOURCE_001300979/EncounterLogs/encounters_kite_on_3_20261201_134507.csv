@@ -1,0 +1,4 @@
+index,time,attack,distance,angle,response,damageToPlayer,damageToBoss,dodged,dodgeDirection,dodgeOffset,attackedBeforeHit,counterAttacked,windupExtra,turned,bossState,bossHealthAtStart
+0,1.983,Lunge,5.519,0.000,Dodged,0.000,0.000,True,Right,0.180,False,False,0.000,-30.892,Normal,400.000
+1,4.938,Delayed Swing,2.347,0.000,Dodged,0.000,0.000,True,Away,-0.984,False,False,0.000,0.000,Normal,400.000
+2,7.639,HeavySlam,2.498,16.149,Ignored,0.000,0.000,False,None,,False,False,0.000,0.000,Normal,390.000

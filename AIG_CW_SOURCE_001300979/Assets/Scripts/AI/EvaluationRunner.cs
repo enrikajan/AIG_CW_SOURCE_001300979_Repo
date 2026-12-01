@@ -89,6 +89,7 @@ public class EvaluationRunner : MonoBehaviour
 
     void OnGUI()
     {
+        GUI.contentColor = Color.black;
         if (!runBatch) return;
         string text = finished ? "Evaluation finished" : $"Run {runIndex + 1}/{TotalRuns}: {label}";
         GUI.Label(new Rect(10, 160, 500, 20), text);

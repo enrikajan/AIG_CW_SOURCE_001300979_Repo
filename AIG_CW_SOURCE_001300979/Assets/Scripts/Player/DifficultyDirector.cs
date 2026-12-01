@@ -46,6 +46,7 @@ public class DifficultyDirector : MonoBehaviour
 
     void OnGUI()
     {
+        GUI.contentColor = Color.black;
         if (!showDebug || boss == null || boss.Blackboard == null) return;
         BossBlackboard bb = boss.Blackboard;
         GUI.Label(new Rect(10, 140, 900, 20),

@@ -381,6 +381,7 @@ public class BossBrain : MonoBehaviour
 
     void OnGUI()
     {
+        GUI.contentColor = Color.black;
         if (!bShowDebug || bb == null || bb.scores.Count == 0) return;
 
         float x = Screen.width - 340f;

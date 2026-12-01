@@ -99,6 +99,7 @@ public class FightStats : MonoBehaviour
 
     void OnGUI()
     {
+        GUI.contentColor = Color.black;
         if (!showDebug) return;
         GUI.Label(new Rect(10, 120, 900, 20),
             $"Stats: hit rate {HitRate:P0} | avoid {AvoidRate:P0} | dmg taken {DamageTakenPerMin:0}/min | " +

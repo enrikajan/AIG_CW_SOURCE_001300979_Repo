@@ -33,6 +33,7 @@ public class Health : MonoBehaviour
 
     void OnGUI()
     {
+        GUI.contentColor = Color.black;
         GUI.Label(new Rect(10, name == "Player" ? 10 : 30, 300, 20),
                   $"{name}: {currentHealth:0} / {maxHealth:0}");
     }

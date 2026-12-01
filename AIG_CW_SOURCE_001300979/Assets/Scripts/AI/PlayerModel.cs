@@ -138,6 +138,7 @@ public class PlayerModel : MonoBehaviour
 
     void OnGUI()
     {
+        GUI.contentColor = Color.black;
         if (!showDebug) return;
         GUI.Label(new Rect(10, 60, 600, 20),
             $"Model: dodge rate {DodgeRate:P0} | timing {TimingMean:0.00}s, consistency {TimingConsistency:0.00} (conf {TimingConfidence:0.00}) | " +

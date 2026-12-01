@@ -104,6 +104,7 @@ public class HabitInterpreter : MonoBehaviour
 
     void OnGUI()
     {
+        GUI.contentColor = Color.black;
         if (!showDebug) return;
         GUI.Label(new Rect(10, 100, 800, 20),
             $"Habits: roll-spam {RollSpam:0.00} | side bias {SideBias:0.00} ({model.FavouredDirection}) | " +
