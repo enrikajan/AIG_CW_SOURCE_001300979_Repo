@@ -1,0 +1,10 @@
+index,time,attack,distance,angle,response,damageToPlayer,damageToBoss,dodged,dodgeDirection,dodgeOffset,attackedBeforeHit,counterAttacked,windupExtra,turned,bossState,bossHealthAtStart
+0,1.984,Swing,1.719,0.000,Dodged,0.000,10.000,True,Left,-0.094,False,True,0.000,0.000,Normal,400.000
+1,4.393,HeavySlam,1.713,-0.020,Hit,31.441,10.000,True,Left,-0.064,False,True,0.003,18.959,Normal,390.000
+2,7.788,Delayed Swing,1.722,0.000,Dodged,0.000,0.000,True,Left,-0.096,False,True,0.023,0.000,Normal,380.000
+3,10.510,Swing,1.722,0.000,Hit,15.283,10.000,True,Left,-0.070,False,True,0.000,35.843,Normal,370.000
+4,12.915,HeavySlam,1.718,0.000,Hit,29.854,10.000,True,Left,-0.095,False,True,0.020,44.826,Normal,360.000
+5,16.332,Delayed Swing,1.706,-0.020,Dodged,0.000,10.000,True,Left,-0.174,False,True,0.061,0.000,Normal,340.000
+6,19.138,Swing,1.716,-0.020,Hit,14.085,10.000,True,Left,-0.102,False,True,0.000,50.603,Normal,330.000
+7,21.568,Delayed Swing,1.710,0.000,Dodged,0.000,10.000,True,Left,-0.193,False,True,0.073,0.000,Normal,320.000
+8,24.389,HeavySlam,1.706,0.000,Hit,28.713,0.000,True,Left,-0.148,False,False,0.031,0.000,Normal,310.000

@@ -1,0 +1,21 @@
+index,time,attack,distance,angle,response,damageToPlayer,damageToBoss,dodged,dodgeDirection,dodgeOffset,attackedBeforeHit,counterAttacked,windupExtra,turned,bossState,bossHealthAtStart
+0,1.991,Swing,1.705,0.000,Dodged,0.000,10.000,True,Left,-0.115,False,True,0.000,0.000,Normal,400.000
+1,4.379,Delayed Swing,1.727,0.000,Dodged,0.000,10.000,True,Left,-0.123,False,True,0.000,0.000,Normal,390.000
+2,7.085,Jab,1.721,0.000,Dodged,0.000,0.000,True,Left,-0.072,False,False,0.000,0.000,Normal,380.000
+3,8.839,HeavySlam,1.726,0.000,Hit,30.000,10.000,True,Left,-0.086,False,True,0.000,0.000,Normal,380.000
+4,12.248,Swing,1.722,0.000,Dodged,0.000,10.000,True,Left,-0.101,False,True,0.000,0.000,Normal,370.000
+5,14.650,Jab,1.716,0.000,Dodged,0.000,0.000,True,Left,-0.121,False,False,0.000,0.000,Normal,360.000
+6,16.400,Delayed Swing,1.709,0.000,Dodged,0.000,0.000,True,Left,-0.084,False,True,0.000,0.000,Normal,360.000
+7,19.107,Swing,1.723,0.000,Dodged,0.000,10.000,True,Left,-0.078,False,True,0.000,0.000,Normal,350.000
+8,21.510,HeavySlam,1.714,0.000,Hit,30.000,10.000,True,Left,-0.108,False,True,0.000,0.000,Normal,340.000
+9,24.913,Delayed Swing,1.712,0.000,Dodged,0.000,0.000,True,Left,-0.109,False,True,0.000,0.000,Normal,330.000
+10,27.612,Swing,1.706,0.000,Dodged,0.000,10.000,True,Left,-0.070,False,True,0.000,0.000,Normal,320.000
+11,30.026,Swing,1.795,0.000,Dodged,0.000,10.000,True,Left,-0.090,False,True,0.000,0.000,Normal,310.000
+12,32.421,Delayed Swing,1.716,0.020,Dodged,0.000,0.000,True,Left,-0.108,False,True,0.000,0.000,Normal,300.000
+13,35.126,Swing,1.721,0.000,Dodged,0.000,10.000,True,Left,-0.071,False,True,0.000,0.000,Normal,290.000
+14,37.532,Delayed Swing,1.712,0.000,Dodged,0.000,0.000,True,Left,-0.082,False,True,0.000,0.000,Normal,280.000
+15,40.234,Swing,1.726,0.000,Dodged,0.000,10.000,True,Left,-0.094,False,True,0.000,0.000,Normal,270.000
+16,42.640,Delayed Swing,1.702,0.000,Dodged,0.000,10.000,True,Left,-0.110,False,True,0.000,0.000,Normal,260.000
+17,45.334,HeavySlam,1.701,-0.020,Hit,30.000,10.000,True,Left,-0.106,False,True,0.000,0.000,Normal,250.000
+18,48.737,Delayed Swing,1.708,0.000,Dodged,0.000,10.000,True,Left,-0.108,False,True,0.000,0.000,Normal,240.000
+19,51.442,HeavySlam,1.711,0.000,Hit,30.000,0.000,True,Left,-0.075,False,False,0.000,0.000,Normal,230.000

@@ -203,7 +203,7 @@ public class EncounterLogger : MonoBehaviour
 
     void WriteCsv()
     {
-        if (!writeCsv || records.Count == 0) return;
+        if (!writeCsv) return;
 
         string dir = Path.Combine(Application.dataPath, "..", "EncounterLogs");
         Directory.CreateDirectory(dir);

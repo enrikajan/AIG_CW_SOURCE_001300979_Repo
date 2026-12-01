@@ -140,7 +140,8 @@ public class BossBrain : MonoBehaviour
         bb.windup = chosen.windup * bb.ddaWindupScale * (Enraged ? enrageWindupScale : 1f) + bb.windupExtra;
         bb.active = chosen.active;
         bb.recovery = chosen.recovery;
-        bb.trackTurnSpeed = bb.GetTracking(chosen);
+        float ownTracking = bb.windupExtra > 0f ? chosen.baseTracking : 0f;
+        bb.trackTurnSpeed = ownTracking + bb.GetTracking(chosen);
 
         EnterPhase(AttackPhase.Windup);
 

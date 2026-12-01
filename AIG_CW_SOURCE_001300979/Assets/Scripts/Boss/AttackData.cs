@@ -31,6 +31,7 @@ public class AttackData : ScriptableObject
     [Header("Movement")]
     public float lungeDistance = 0f;
     public float cooldown = 0f;
+    public float baseTracking = 0f;
 
     [Header("Debug Colours")]
     public Color Colour = Color.grey;

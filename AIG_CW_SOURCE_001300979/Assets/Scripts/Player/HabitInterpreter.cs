@@ -71,32 +71,35 @@ public class HabitInterpreter : MonoBehaviour
         foreach (AttackData a in boss.attacks)
         {
             if (a == null) continue;
-            float counter = RollSpam * a.vsRollSpam + SideBias * a.vsSideBias + Kiter * a.vsKiter;
+            float counter = rs * a.vsRollSpam + sb * a.vsSideBias + k * a.vsKiter;
             bb.playerModelBonus[a] = 1f + maxBonus * Mathf.Clamp01(counter);
         }
 
-        bb.cooldownScale = 1f - maxCooldownCut * RollSpam;
-        bb.chaseSpeedScale = 1f + maxChaseBoost * Kiter;
+        bb.cooldownScale = 1f - maxCooldownCut * rs;
+        bb.chaseSpeedScale = 1f + maxChaseBoost * k;
+
+        bb.favouredDodge = model.FavouredDirection;
+        bb.dodgeLead = maxDodgeLead * sb;
+
+        foreach (AttackData a in boss.attacks)
+        {
+            if (a == null) continue;
+            bb.trackingFor[a] = maxTrackTurn * (sb * a.vsSideBias + k * a.vsKiter);
+        }
 
         if (player == null) return;
 
         float needed = model.TimingMean + player.invincibleDuration + delayMargin;
         Delay = Mathf.Clamp(needed, 0f, maxWindupExtra);
 
-        foreach (AttackData a in boss.attacks)
-        {
-            if (a == null) continue;
-            bb.windupExtraFor[a] = Delay * RollSpam * a.vsRollSpam;
-        }
-
-        bb.favouredDodge = model.FavouredDirection;
-        bb.dodgeLead = maxDodgeLead * SideBias;
+        float gate = Mathf.InverseLerp(0.15f, .3f, rs);
 
         foreach (AttackData a in boss.attacks)
         {
             if (a == null) continue;
-            bb.trackingFor[a] = maxTrackTurn * SideBias * a.vsSideBias;
+            bb.windupExtraFor[a] = Delay * gate * a.vsRollSpam;
         }
+
     }
 
     void OnGUI()

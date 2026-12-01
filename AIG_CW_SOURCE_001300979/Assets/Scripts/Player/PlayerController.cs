@@ -10,6 +10,14 @@ public class PlayerController : MonoBehaviour
     [Header("Input")]
     public InputActionAsset inputAction;
 
+    //bot
+    [HideInInspector] public bool botControlled;
+    [HideInInspector] public Vector3 botMove;
+    bool botDodgeRequested;
+
+    public void BotDodge() => botDodgeRequested = true;
+    public bool CanDodge => !bIsDodging && cooldownTimer <= 0f;
+
     //input
     InputAction moveAction;
     InputAction dodgeAction;
@@ -57,10 +65,23 @@ public class PlayerController : MonoBehaviour
         float dt = Time.deltaTime;
         cooldownTimer -= dt;
 
-        Vector2 input = moveAction.ReadValue<Vector2>();
-        Vector3 moveDir = CameraRelative(input);
+        Vector3 moveDir;
+        bool dodgePressed, jumpPressed;
+        if (botControlled)
+        {
+            moveDir = Vector3.ClampMagnitude(new Vector3(botMove.x, 0f, botMove.z), 1f);
+            dodgePressed = botDodgeRequested;
+            jumpPressed = false;
+        }
+        else
+        {
+            moveDir = CameraRelative(moveAction.ReadValue<Vector2>());
+            dodgePressed = dodgeAction.WasPressedThisFrame();
+            jumpPressed = jumpAction.WasPressedThisFrame();
+        }
+        botDodgeRequested = false;
 
-        if (!bIsDodging && cooldownTimer <= 0f && dodgeAction.WasPressedThisFrame())
+        if (!bIsDodging && cooldownTimer <= 0f && dodgePressed)
             StartDodge(moveDir);
 
         Vector3 horizontal;
@@ -88,7 +109,7 @@ public class PlayerController : MonoBehaviour
         if (controller.isGrounded && verticalVelocity < 0f)
             verticalVelocity = -2f;
 
-        if (!bIsDodging && controller.isGrounded && jumpAction.WasPressedThisFrame())
+        if (!bIsDodging && controller.isGrounded && jumpPressed)
             verticalVelocity = Mathf.Sqrt(jumpHeight * -2f * gravity);
 
         verticalVelocity += gravity * dt;

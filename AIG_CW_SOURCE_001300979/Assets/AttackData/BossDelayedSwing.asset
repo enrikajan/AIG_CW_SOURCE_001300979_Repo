@@ -26,6 +26,7 @@ MonoBehaviour:
   damage: 15
   hitRadius: 1.5
   hitForwardOffset: 1.5
-  lungeDistance: 0
+  lungeDistance: 3
   cooldown: 4
+  baseTracking: 360
   Colour: {r: 0.5, g: 0.5, b: 0.5, a: 1}

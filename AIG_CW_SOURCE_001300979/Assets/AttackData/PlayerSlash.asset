@@ -15,8 +15,17 @@ MonoBehaviour:
   attackName: Swing
   windup: 0.2
   active: 0.15
-  recovery: 0.4
+  recovery: 0.7
+  minRange: 0
   triggerRange: 2.5
+  baseWeight: 1
+  preferredRange: 1.5
+  vsRollSpam: 0
+  vsSideBias: 0
+  vsKiter: 0
   damage: 10
   hitRadius: 1.5
   hitForwardOffset: 1.2
+  lungeDistance: 0
+  cooldown: 0
+  Colour: {r: 0.5, g: 0.5, b: 0.5, a: 1}

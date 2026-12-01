@@ -11,6 +11,13 @@ public class PlayerAttack : MonoBehaviour
     public AttackData attack;
     public LayerMask hitMask = ~0;
 
+    //bot
+    [HideInInspector] public bool botControlled;
+    [HideInInspector] public Transform botFaceTarget;
+    bool botAttackRequested;
+
+    public void BotAttack() => botAttackRequested = true;
+
     public bool bIsAttacking { get; private set; }
     public event Action AttackStarted;
     public event Action<AttackPhase, AttackData> PhaseEntered;
@@ -29,19 +36,18 @@ public class PlayerAttack : MonoBehaviour
 
     void Update()
     {
+        bool pressed = botControlled ? botAttackRequested : attackAction.WasPressedThisFrame();
+        botAttackRequested = false;
+
         if (attack == null) return;
         if (bIsAttacking || controller.bIsDodging) return;
-
-        if (attackAction.WasPressedThisFrame())
-        {
-            StartCoroutine(PerformAttack());
-        }
+        if (pressed) StartCoroutine(PerformAttack());
     }
 
     IEnumerator PerformAttack()
     {
         bIsAttacking = true;
-        FaceCamera();
+        if (botControlled && botFaceTarget != null) FaceTarget(); else FaceCamera();
         AttackStarted?.Invoke();
 
         PhaseEntered?.Invoke(AttackPhase.Windup, attack);
@@ -76,6 +82,14 @@ public class PlayerAttack : MonoBehaviour
             if (h.TakeDamage(attack.damage)) return true;
         }
         return false;
+    }
+
+    void FaceTarget()
+    {
+        Vector3 f = botFaceTarget.position - transform.position;
+        f.y = 0f;
+        if (f.sqrMagnitude > 0.001f)
+            transform.rotation = Quaternion.LookRotation(f.normalized, Vector3.up);
     }
 
     void FaceCamera()
