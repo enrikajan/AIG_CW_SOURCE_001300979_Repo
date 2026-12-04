@@ -1,0 +1,14 @@
+index,time,attack,distance,angle,response,damageToPlayer,damageToBoss,dodged,dodgeDirection,dodgeOffset,attackedBeforeHit,counterAttacked,windupExtra,turned,bossState,bossHealthAtStart
+0,200.546,Lunge,6.000,0.000,Ignored,0.000,0.000,False,None,,False,False,0.000,-18.247,Normal,400.000
+1,206.550,Lunge,5.331,0.000,Ignored,0.000,0.000,False,None,,False,False,0.000,-22.205,Normal,400.000
+2,212.554,Lunge,4.801,0.000,Ignored,0.000,0.000,False,None,,False,False,0.000,-25.910,Normal,400.000
+3,218.562,Lunge,4.471,0.000,Ignored,0.000,0.000,False,None,,False,False,0.000,-28.351,Normal,400.000
+4,224.562,Lunge,4.211,0.000,Ignored,0.000,0.000,False,None,,False,False,0.000,-30.543,Normal,400.000
+5,230.564,Lunge,4.153,0.000,Ignored,0.000,0.000,False,None,,False,False,0.000,-30.652,Normal,400.000
+6,236.567,Lunge,4.117,0.000,Ignored,0.000,0.000,False,None,,False,False,0.000,-31.028,Normal,400.000
+7,242.574,Lunge,4.166,0.000,Ignored,0.000,0.000,False,None,,False,False,0.000,-30.727,Normal,400.000
+8,248.577,Lunge,4.132,0.000,Ignored,0.000,0.000,False,None,,False,False,0.000,-31.027,Normal,400.000
+9,254.579,Lunge,4.109,0.000,Ignored,0.000,0.000,False,None,,False,False,0.000,-31.214,Normal,400.000
+10,260.583,Lunge,4.147,0.000,Ignored,0.000,0.000,False,None,,False,False,0.000,-30.876,Normal,400.000
+11,266.584,Lunge,4.125,0.028,Ignored,0.000,0.000,False,None,,False,False,0.000,-31.058,Normal,400.000
+12,272.588,Lunge,4.144,0.000,Ignored,0.000,0.000,False,None,,False,False,0.000,-30.950,Normal,400.000

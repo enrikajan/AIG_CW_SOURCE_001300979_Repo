@@ -1,0 +1,11 @@
+index,time,attack,distance,angle,response,damageToPlayer,damageToBoss,dodged,dodgeDirection,dodgeOffset,attackedBeforeHit,counterAttacked,windupExtra,turned,bossState,bossHealthAtStart
+0,838.216,Delayed Swing,2.996,0.000,Hit,14.250,0.000,False,None,,False,False,0.000,0.000,Normal,400.000
+1,840.998,Swing,1.493,0.000,Hit,13.698,0.000,False,None,,False,False,0.000,0.000,Normal,400.000
+2,843.536,Jab,1.493,0.000,Hit,6.859,0.000,False,None,,False,False,0.000,0.000,Normal,400.000
+3,845.462,Swing,1.493,0.000,Hit,12.009,0.000,False,None,,False,False,0.000,0.000,Normal,400.000
+4,848.150,Jab,1.493,0.000,Hit,6.000,0.000,False,None,,False,False,0.000,0.000,Normal,400.000
+5,850.185,Delayed Swing,1.493,0.000,Hit,11.250,0.000,False,None,,False,False,0.000,0.000,Normal,400.000
+6,853.283,Swing,1.493,0.000,Hit,11.250,0.000,False,None,,False,False,0.000,0.000,Normal,400.000
+7,856.019,Jab,1.493,0.000,Hit,6.000,0.000,False,None,,False,False,0.000,0.000,Normal,400.000
+8,858.059,Swing,1.493,0.000,Hit,11.250,0.000,False,None,,False,False,0.000,0.000,Normal,400.000
+9,860.788,Delayed Swing,1.493,0.000,Hit,11.250,0.000,False,None,,False,False,0.000,0.000,Normal,400.000

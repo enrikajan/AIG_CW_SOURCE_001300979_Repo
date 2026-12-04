@@ -60,8 +60,6 @@ public class BossBrain : MonoBehaviour
     {
         rend = GetComponentsInChildren<Renderer>();
         ownHealth = GetComponent<Health>();
-
-        Debug.Log($"[Boss] colouring {rend.Length} parts: {(rend.Length > 1 ? rend[1].sharedMaterial.shader.name : "-")}");
     }
 
     void Start()
