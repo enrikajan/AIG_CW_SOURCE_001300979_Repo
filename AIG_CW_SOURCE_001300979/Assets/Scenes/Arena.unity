@@ -2127,7 +2127,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::DifficultyDirector
   stats: {fileID: 1453116702}
   boss: {fileID: 1832438614011006293}
-  ddaEnabled: 0
+  ddaEnabled: 1
   maxCooldownChange: 0.3
   maxDamageChange: 0.25
   maxWindupChange: 0.15

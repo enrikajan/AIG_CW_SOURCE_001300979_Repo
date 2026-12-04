@@ -49,16 +49,19 @@ public class BossBrain : MonoBehaviour
     public EncounterLogger logger;
 
     BossBlackboard bb;
+
     public BossBlackboard Blackboard => bb;
     Node root;
-    Renderer rend;
+    Renderer[] rend;
     Health ownHealth;
 
 
     void Awake()
     {
-        rend = GetComponentInChildren<Renderer>();
+        rend = GetComponentsInChildren<Renderer>();
         ownHealth = GetComponent<Health>();
+
+        Debug.Log($"[Boss] colouring {rend.Length} parts: {(rend.Length > 1 ? rend[1].sharedMaterial.shader.name : "-")}");
     }
 
     void Start()
@@ -385,7 +388,9 @@ public class BossBrain : MonoBehaviour
 
     void SetColour(Color c)
     {
-        if (rend != null) rend.material.color = c;
+        if (rend == null) return;
+        foreach (Renderer r in rend)
+            if (r != null && r.enabled) r.material.color = c;
     }
 
     void OnGUI()
